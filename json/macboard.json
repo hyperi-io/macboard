@@ -475,6 +475,1078 @@
          ]
       },
       {
+         "description": "[macboard] Right-Option+arrow (built-in) -> Home (Ctrl+Shift)",
+         "manipulators": [
+            {
+               "conditions": [
+                  {
+                     "bundle_identifiers": [
+                        "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
+                        "^com\\.parallels\\.desktop\\.console$",
+                        "^org\\.vmware\\.fusion$",
+                        "^org\\.gnu\\.emacs$",
+                        "^org\\.gnu\\.Emacs$",
+                        "^com\\.jetbrains",
+                        "^com\\.microsoft\\.VSCode",
+                        "^com\\.vscodium$",
+                        "^com\\.todesktop\\.230313mzl4w4u92$",
+                        "^com\\.sublimetext\\.3$",
+                        "^net\\.kovidgoyal\\.kitty$",
+                        "^com\\.ScooterSoftware",
+                        "^dev\\.zed\\.Zed$",
+                        "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.thincast\\.rdc\\.app$",
+                        "^com\\.thincast\\.client\\.rdwebaccessclient$",
+                        "^com\\.alacritty$",
+                        "^io\\.alacritty$",
+                        "^co\\.zeit\\.hyper$",
+                        "^com\\.googlecode\\.iterm2$",
+                        "^com\\.apple\\.Terminal$",
+                        "^com\\.github\\.wez\\.wezterm$",
+                        "^com\\.mitchellh\\.ghostty$"
+                     ],
+                     "file_paths": [
+                        "Chrome Remote Desktop\\.app"
+                     ],
+                     "type": "frontmost_application_unless"
+                  },
+                  {
+                     "identifiers": [
+                        {
+                           "is_built_in_keyboard": true
+                        }
+                     ],
+                     "type": "device_if"
+                  }
+               ],
+               "from": {
+                  "key_code": "left_arrow",
+                  "modifiers": {
+                     "mandatory": [
+                        "control",
+                        "shift",
+                        "right_option"
+                     ],
+                     "optional": [
+                        "any"
+                     ]
+                  }
+               },
+               "to": [
+                  {
+                     "key_code": "up_arrow",
+                     "modifiers": [
+                        "command",
+                        "shift"
+                     ]
+                  }
+               ],
+               "type": "basic"
+            }
+         ]
+      },
+      {
+         "description": "[macboard] Right-Option+arrow (built-in) -> Home (Shift)",
+         "manipulators": [
+            {
+               "conditions": [
+                  {
+                     "bundle_identifiers": [
+                        "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
+                        "^com\\.parallels\\.desktop\\.console$",
+                        "^org\\.vmware\\.fusion$",
+                        "^org\\.gnu\\.emacs$",
+                        "^org\\.gnu\\.Emacs$",
+                        "^com\\.jetbrains",
+                        "^com\\.microsoft\\.VSCode",
+                        "^com\\.vscodium$",
+                        "^com\\.todesktop\\.230313mzl4w4u92$",
+                        "^com\\.sublimetext\\.3$",
+                        "^net\\.kovidgoyal\\.kitty$",
+                        "^com\\.ScooterSoftware",
+                        "^dev\\.zed\\.Zed$",
+                        "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.thincast\\.rdc\\.app$",
+                        "^com\\.thincast\\.client\\.rdwebaccessclient$",
+                        "^com\\.alacritty$",
+                        "^io\\.alacritty$",
+                        "^co\\.zeit\\.hyper$",
+                        "^com\\.googlecode\\.iterm2$",
+                        "^com\\.apple\\.Terminal$",
+                        "^com\\.github\\.wez\\.wezterm$",
+                        "^com\\.mitchellh\\.ghostty$"
+                     ],
+                     "file_paths": [
+                        "Chrome Remote Desktop\\.app"
+                     ],
+                     "type": "frontmost_application_unless"
+                  },
+                  {
+                     "identifiers": [
+                        {
+                           "is_built_in_keyboard": true
+                        }
+                     ],
+                     "type": "device_if"
+                  }
+               ],
+               "from": {
+                  "key_code": "left_arrow",
+                  "modifiers": {
+                     "mandatory": [
+                        "shift",
+                        "right_option"
+                     ],
+                     "optional": [
+                        "any"
+                     ]
+                  }
+               },
+               "to": [
+                  {
+                     "key_code": "left_arrow",
+                     "modifiers": [
+                        "command",
+                        "shift"
+                     ]
+                  }
+               ],
+               "type": "basic"
+            }
+         ]
+      },
+      {
+         "description": "[macboard] Right-Option+arrow (built-in) -> Home (Ctrl)",
+         "manipulators": [
+            {
+               "conditions": [
+                  {
+                     "bundle_identifiers": [
+                        "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
+                        "^com\\.parallels\\.desktop\\.console$",
+                        "^org\\.vmware\\.fusion$",
+                        "^org\\.gnu\\.emacs$",
+                        "^org\\.gnu\\.Emacs$",
+                        "^com\\.jetbrains",
+                        "^com\\.microsoft\\.VSCode",
+                        "^com\\.vscodium$",
+                        "^com\\.todesktop\\.230313mzl4w4u92$",
+                        "^com\\.sublimetext\\.3$",
+                        "^net\\.kovidgoyal\\.kitty$",
+                        "^com\\.ScooterSoftware",
+                        "^dev\\.zed\\.Zed$",
+                        "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.thincast\\.rdc\\.app$",
+                        "^com\\.thincast\\.client\\.rdwebaccessclient$",
+                        "^com\\.alacritty$",
+                        "^io\\.alacritty$",
+                        "^co\\.zeit\\.hyper$",
+                        "^com\\.googlecode\\.iterm2$",
+                        "^com\\.apple\\.Terminal$",
+                        "^com\\.github\\.wez\\.wezterm$",
+                        "^com\\.mitchellh\\.ghostty$"
+                     ],
+                     "file_paths": [
+                        "Chrome Remote Desktop\\.app"
+                     ],
+                     "type": "frontmost_application_unless"
+                  },
+                  {
+                     "identifiers": [
+                        {
+                           "is_built_in_keyboard": true
+                        }
+                     ],
+                     "type": "device_if"
+                  }
+               ],
+               "from": {
+                  "key_code": "left_arrow",
+                  "modifiers": {
+                     "mandatory": [
+                        "control",
+                        "right_option"
+                     ],
+                     "optional": [
+                        "any"
+                     ]
+                  }
+               },
+               "to": [
+                  {
+                     "key_code": "up_arrow",
+                     "modifiers": [
+                        "command"
+                     ]
+                  }
+               ],
+               "type": "basic"
+            }
+         ]
+      },
+      {
+         "description": "[macboard] Right-Option+arrow (built-in) -> Home",
+         "manipulators": [
+            {
+               "conditions": [
+                  {
+                     "bundle_identifiers": [
+                        "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
+                        "^com\\.parallels\\.desktop\\.console$",
+                        "^org\\.vmware\\.fusion$",
+                        "^org\\.gnu\\.emacs$",
+                        "^org\\.gnu\\.Emacs$",
+                        "^com\\.jetbrains",
+                        "^com\\.microsoft\\.VSCode",
+                        "^com\\.vscodium$",
+                        "^com\\.todesktop\\.230313mzl4w4u92$",
+                        "^com\\.sublimetext\\.3$",
+                        "^net\\.kovidgoyal\\.kitty$",
+                        "^com\\.ScooterSoftware",
+                        "^dev\\.zed\\.Zed$",
+                        "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.thincast\\.rdc\\.app$",
+                        "^com\\.thincast\\.client\\.rdwebaccessclient$",
+                        "^com\\.alacritty$",
+                        "^io\\.alacritty$",
+                        "^co\\.zeit\\.hyper$",
+                        "^com\\.googlecode\\.iterm2$",
+                        "^com\\.apple\\.Terminal$",
+                        "^com\\.github\\.wez\\.wezterm$",
+                        "^com\\.mitchellh\\.ghostty$"
+                     ],
+                     "file_paths": [
+                        "Chrome Remote Desktop\\.app"
+                     ],
+                     "type": "frontmost_application_unless"
+                  },
+                  {
+                     "identifiers": [
+                        {
+                           "is_built_in_keyboard": true
+                        }
+                     ],
+                     "type": "device_if"
+                  }
+               ],
+               "from": {
+                  "key_code": "left_arrow",
+                  "modifiers": {
+                     "mandatory": [
+                        "right_option"
+                     ],
+                     "optional": [
+                        "any"
+                     ]
+                  }
+               },
+               "to": [
+                  {
+                     "key_code": "left_arrow",
+                     "modifiers": [
+                        "command"
+                     ]
+                  }
+               ],
+               "type": "basic"
+            }
+         ]
+      },
+      {
+         "description": "[macboard] Right-Option+arrow (built-in) -> End (Ctrl+Shift)",
+         "manipulators": [
+            {
+               "conditions": [
+                  {
+                     "bundle_identifiers": [
+                        "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
+                        "^com\\.parallels\\.desktop\\.console$",
+                        "^org\\.vmware\\.fusion$",
+                        "^org\\.gnu\\.emacs$",
+                        "^org\\.gnu\\.Emacs$",
+                        "^com\\.jetbrains",
+                        "^com\\.microsoft\\.VSCode",
+                        "^com\\.vscodium$",
+                        "^com\\.todesktop\\.230313mzl4w4u92$",
+                        "^com\\.sublimetext\\.3$",
+                        "^net\\.kovidgoyal\\.kitty$",
+                        "^com\\.ScooterSoftware",
+                        "^dev\\.zed\\.Zed$",
+                        "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.thincast\\.rdc\\.app$",
+                        "^com\\.thincast\\.client\\.rdwebaccessclient$",
+                        "^com\\.alacritty$",
+                        "^io\\.alacritty$",
+                        "^co\\.zeit\\.hyper$",
+                        "^com\\.googlecode\\.iterm2$",
+                        "^com\\.apple\\.Terminal$",
+                        "^com\\.github\\.wez\\.wezterm$",
+                        "^com\\.mitchellh\\.ghostty$"
+                     ],
+                     "file_paths": [
+                        "Chrome Remote Desktop\\.app"
+                     ],
+                     "type": "frontmost_application_unless"
+                  },
+                  {
+                     "identifiers": [
+                        {
+                           "is_built_in_keyboard": true
+                        }
+                     ],
+                     "type": "device_if"
+                  }
+               ],
+               "from": {
+                  "key_code": "right_arrow",
+                  "modifiers": {
+                     "mandatory": [
+                        "control",
+                        "shift",
+                        "right_option"
+                     ],
+                     "optional": [
+                        "any"
+                     ]
+                  }
+               },
+               "to": [
+                  {
+                     "key_code": "down_arrow",
+                     "modifiers": [
+                        "command",
+                        "shift"
+                     ]
+                  }
+               ],
+               "type": "basic"
+            }
+         ]
+      },
+      {
+         "description": "[macboard] Right-Option+arrow (built-in) -> End (Shift)",
+         "manipulators": [
+            {
+               "conditions": [
+                  {
+                     "bundle_identifiers": [
+                        "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
+                        "^com\\.parallels\\.desktop\\.console$",
+                        "^org\\.vmware\\.fusion$",
+                        "^org\\.gnu\\.emacs$",
+                        "^org\\.gnu\\.Emacs$",
+                        "^com\\.jetbrains",
+                        "^com\\.microsoft\\.VSCode",
+                        "^com\\.vscodium$",
+                        "^com\\.todesktop\\.230313mzl4w4u92$",
+                        "^com\\.sublimetext\\.3$",
+                        "^net\\.kovidgoyal\\.kitty$",
+                        "^com\\.ScooterSoftware",
+                        "^dev\\.zed\\.Zed$",
+                        "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.thincast\\.rdc\\.app$",
+                        "^com\\.thincast\\.client\\.rdwebaccessclient$",
+                        "^com\\.alacritty$",
+                        "^io\\.alacritty$",
+                        "^co\\.zeit\\.hyper$",
+                        "^com\\.googlecode\\.iterm2$",
+                        "^com\\.apple\\.Terminal$",
+                        "^com\\.github\\.wez\\.wezterm$",
+                        "^com\\.mitchellh\\.ghostty$"
+                     ],
+                     "file_paths": [
+                        "Chrome Remote Desktop\\.app"
+                     ],
+                     "type": "frontmost_application_unless"
+                  },
+                  {
+                     "identifiers": [
+                        {
+                           "is_built_in_keyboard": true
+                        }
+                     ],
+                     "type": "device_if"
+                  }
+               ],
+               "from": {
+                  "key_code": "right_arrow",
+                  "modifiers": {
+                     "mandatory": [
+                        "shift",
+                        "right_option"
+                     ],
+                     "optional": [
+                        "any"
+                     ]
+                  }
+               },
+               "to": [
+                  {
+                     "key_code": "right_arrow",
+                     "modifiers": [
+                        "command",
+                        "shift"
+                     ]
+                  }
+               ],
+               "type": "basic"
+            }
+         ]
+      },
+      {
+         "description": "[macboard] Right-Option+arrow (built-in) -> End (Ctrl)",
+         "manipulators": [
+            {
+               "conditions": [
+                  {
+                     "bundle_identifiers": [
+                        "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
+                        "^com\\.parallels\\.desktop\\.console$",
+                        "^org\\.vmware\\.fusion$",
+                        "^org\\.gnu\\.emacs$",
+                        "^org\\.gnu\\.Emacs$",
+                        "^com\\.jetbrains",
+                        "^com\\.microsoft\\.VSCode",
+                        "^com\\.vscodium$",
+                        "^com\\.todesktop\\.230313mzl4w4u92$",
+                        "^com\\.sublimetext\\.3$",
+                        "^net\\.kovidgoyal\\.kitty$",
+                        "^com\\.ScooterSoftware",
+                        "^dev\\.zed\\.Zed$",
+                        "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.thincast\\.rdc\\.app$",
+                        "^com\\.thincast\\.client\\.rdwebaccessclient$",
+                        "^com\\.alacritty$",
+                        "^io\\.alacritty$",
+                        "^co\\.zeit\\.hyper$",
+                        "^com\\.googlecode\\.iterm2$",
+                        "^com\\.apple\\.Terminal$",
+                        "^com\\.github\\.wez\\.wezterm$",
+                        "^com\\.mitchellh\\.ghostty$"
+                     ],
+                     "file_paths": [
+                        "Chrome Remote Desktop\\.app"
+                     ],
+                     "type": "frontmost_application_unless"
+                  },
+                  {
+                     "identifiers": [
+                        {
+                           "is_built_in_keyboard": true
+                        }
+                     ],
+                     "type": "device_if"
+                  }
+               ],
+               "from": {
+                  "key_code": "right_arrow",
+                  "modifiers": {
+                     "mandatory": [
+                        "control",
+                        "right_option"
+                     ],
+                     "optional": [
+                        "any"
+                     ]
+                  }
+               },
+               "to": [
+                  {
+                     "key_code": "down_arrow",
+                     "modifiers": [
+                        "command"
+                     ]
+                  }
+               ],
+               "type": "basic"
+            }
+         ]
+      },
+      {
+         "description": "[macboard] Right-Option+arrow (built-in) -> End",
+         "manipulators": [
+            {
+               "conditions": [
+                  {
+                     "bundle_identifiers": [
+                        "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
+                        "^com\\.parallels\\.desktop\\.console$",
+                        "^org\\.vmware\\.fusion$",
+                        "^org\\.gnu\\.emacs$",
+                        "^org\\.gnu\\.Emacs$",
+                        "^com\\.jetbrains",
+                        "^com\\.microsoft\\.VSCode",
+                        "^com\\.vscodium$",
+                        "^com\\.todesktop\\.230313mzl4w4u92$",
+                        "^com\\.sublimetext\\.3$",
+                        "^net\\.kovidgoyal\\.kitty$",
+                        "^com\\.ScooterSoftware",
+                        "^dev\\.zed\\.Zed$",
+                        "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.thincast\\.rdc\\.app$",
+                        "^com\\.thincast\\.client\\.rdwebaccessclient$",
+                        "^com\\.alacritty$",
+                        "^io\\.alacritty$",
+                        "^co\\.zeit\\.hyper$",
+                        "^com\\.googlecode\\.iterm2$",
+                        "^com\\.apple\\.Terminal$",
+                        "^com\\.github\\.wez\\.wezterm$",
+                        "^com\\.mitchellh\\.ghostty$"
+                     ],
+                     "file_paths": [
+                        "Chrome Remote Desktop\\.app"
+                     ],
+                     "type": "frontmost_application_unless"
+                  },
+                  {
+                     "identifiers": [
+                        {
+                           "is_built_in_keyboard": true
+                        }
+                     ],
+                     "type": "device_if"
+                  }
+               ],
+               "from": {
+                  "key_code": "right_arrow",
+                  "modifiers": {
+                     "mandatory": [
+                        "right_option"
+                     ],
+                     "optional": [
+                        "any"
+                     ]
+                  }
+               },
+               "to": [
+                  {
+                     "key_code": "right_arrow",
+                     "modifiers": [
+                        "command"
+                     ]
+                  }
+               ],
+               "type": "basic"
+            }
+         ]
+      },
+      {
+         "description": "[macboard] Right-Option+arrow (built-in) -> Home (Ctrl+Shift) [Only VS Code family -> select to input start]",
+         "manipulators": [
+            {
+               "conditions": [
+                  {
+                     "bundle_identifiers": [
+                        "^com\\.microsoft\\.VSCode",
+                        "^com\\.vscodium$",
+                        "^com\\.todesktop\\.230313mzl4w4u92$"
+                     ],
+                     "type": "frontmost_application_if"
+                  },
+                  {
+                     "identifiers": [
+                        {
+                           "is_built_in_keyboard": true
+                        }
+                     ],
+                     "type": "device_if"
+                  }
+               ],
+               "from": {
+                  "key_code": "left_arrow",
+                  "modifiers": {
+                     "mandatory": [
+                        "control",
+                        "shift",
+                        "right_option"
+                     ],
+                     "optional": [
+                        "any"
+                     ]
+                  }
+               },
+               "to": [
+                  {
+                     "key_code": "up_arrow",
+                     "modifiers": [
+                        "command",
+                        "shift"
+                     ]
+                  }
+               ],
+               "type": "basic"
+            }
+         ]
+      },
+      {
+         "description": "[macboard] Right-Option+arrow (built-in) -> Home (Shift) [Only VS Code family -> select to line start]",
+         "manipulators": [
+            {
+               "conditions": [
+                  {
+                     "bundle_identifiers": [
+                        "^com\\.microsoft\\.VSCode",
+                        "^com\\.vscodium$",
+                        "^com\\.todesktop\\.230313mzl4w4u92$"
+                     ],
+                     "type": "frontmost_application_if"
+                  },
+                  {
+                     "identifiers": [
+                        {
+                           "is_built_in_keyboard": true
+                        }
+                     ],
+                     "type": "device_if"
+                  }
+               ],
+               "from": {
+                  "key_code": "left_arrow",
+                  "modifiers": {
+                     "mandatory": [
+                        "shift",
+                        "right_option"
+                     ],
+                     "optional": [
+                        "any"
+                     ]
+                  }
+               },
+               "to": [
+                  {
+                     "key_code": "left_arrow",
+                     "modifiers": [
+                        "command",
+                        "shift"
+                     ]
+                  }
+               ],
+               "type": "basic"
+            }
+         ]
+      },
+      {
+         "description": "[macboard] Right-Option+arrow (built-in) -> Home (Ctrl) [Only VS Code family -> input start]",
+         "manipulators": [
+            {
+               "conditions": [
+                  {
+                     "bundle_identifiers": [
+                        "^com\\.microsoft\\.VSCode",
+                        "^com\\.vscodium$",
+                        "^com\\.todesktop\\.230313mzl4w4u92$"
+                     ],
+                     "type": "frontmost_application_if"
+                  },
+                  {
+                     "identifiers": [
+                        {
+                           "is_built_in_keyboard": true
+                        }
+                     ],
+                     "type": "device_if"
+                  }
+               ],
+               "from": {
+                  "key_code": "left_arrow",
+                  "modifiers": {
+                     "mandatory": [
+                        "control",
+                        "right_option"
+                     ],
+                     "optional": [
+                        "any"
+                     ]
+                  }
+               },
+               "to": [
+                  {
+                     "key_code": "up_arrow",
+                     "modifiers": [
+                        "command"
+                     ]
+                  }
+               ],
+               "type": "basic"
+            }
+         ]
+      },
+      {
+         "description": "[macboard] Right-Option+arrow (built-in) -> Home [Only VS Code family -> line start]",
+         "manipulators": [
+            {
+               "conditions": [
+                  {
+                     "bundle_identifiers": [
+                        "^com\\.microsoft\\.VSCode",
+                        "^com\\.vscodium$",
+                        "^com\\.todesktop\\.230313mzl4w4u92$"
+                     ],
+                     "type": "frontmost_application_if"
+                  },
+                  {
+                     "identifiers": [
+                        {
+                           "is_built_in_keyboard": true
+                        }
+                     ],
+                     "type": "device_if"
+                  }
+               ],
+               "from": {
+                  "key_code": "left_arrow",
+                  "modifiers": {
+                     "mandatory": [
+                        "right_option"
+                     ],
+                     "optional": [
+                        "any"
+                     ]
+                  }
+               },
+               "to": [
+                  {
+                     "key_code": "left_arrow",
+                     "modifiers": [
+                        "command"
+                     ]
+                  }
+               ],
+               "type": "basic"
+            }
+         ]
+      },
+      {
+         "description": "[macboard] Right-Option+arrow (built-in) -> End (Ctrl+Shift) [Only VS Code family -> select to input end]",
+         "manipulators": [
+            {
+               "conditions": [
+                  {
+                     "bundle_identifiers": [
+                        "^com\\.microsoft\\.VSCode",
+                        "^com\\.vscodium$",
+                        "^com\\.todesktop\\.230313mzl4w4u92$"
+                     ],
+                     "type": "frontmost_application_if"
+                  },
+                  {
+                     "identifiers": [
+                        {
+                           "is_built_in_keyboard": true
+                        }
+                     ],
+                     "type": "device_if"
+                  }
+               ],
+               "from": {
+                  "key_code": "right_arrow",
+                  "modifiers": {
+                     "mandatory": [
+                        "control",
+                        "shift",
+                        "right_option"
+                     ],
+                     "optional": [
+                        "any"
+                     ]
+                  }
+               },
+               "to": [
+                  {
+                     "key_code": "down_arrow",
+                     "modifiers": [
+                        "command",
+                        "shift"
+                     ]
+                  }
+               ],
+               "type": "basic"
+            }
+         ]
+      },
+      {
+         "description": "[macboard] Right-Option+arrow (built-in) -> End (Shift) [Only VS Code family -> select to line end]",
+         "manipulators": [
+            {
+               "conditions": [
+                  {
+                     "bundle_identifiers": [
+                        "^com\\.microsoft\\.VSCode",
+                        "^com\\.vscodium$",
+                        "^com\\.todesktop\\.230313mzl4w4u92$"
+                     ],
+                     "type": "frontmost_application_if"
+                  },
+                  {
+                     "identifiers": [
+                        {
+                           "is_built_in_keyboard": true
+                        }
+                     ],
+                     "type": "device_if"
+                  }
+               ],
+               "from": {
+                  "key_code": "right_arrow",
+                  "modifiers": {
+                     "mandatory": [
+                        "shift",
+                        "right_option"
+                     ],
+                     "optional": [
+                        "any"
+                     ]
+                  }
+               },
+               "to": [
+                  {
+                     "key_code": "right_arrow",
+                     "modifiers": [
+                        "command",
+                        "shift"
+                     ]
+                  }
+               ],
+               "type": "basic"
+            }
+         ]
+      },
+      {
+         "description": "[macboard] Right-Option+arrow (built-in) -> End (Ctrl) [Only VS Code family -> input end]",
+         "manipulators": [
+            {
+               "conditions": [
+                  {
+                     "bundle_identifiers": [
+                        "^com\\.microsoft\\.VSCode",
+                        "^com\\.vscodium$",
+                        "^com\\.todesktop\\.230313mzl4w4u92$"
+                     ],
+                     "type": "frontmost_application_if"
+                  },
+                  {
+                     "identifiers": [
+                        {
+                           "is_built_in_keyboard": true
+                        }
+                     ],
+                     "type": "device_if"
+                  }
+               ],
+               "from": {
+                  "key_code": "right_arrow",
+                  "modifiers": {
+                     "mandatory": [
+                        "control",
+                        "right_option"
+                     ],
+                     "optional": [
+                        "any"
+                     ]
+                  }
+               },
+               "to": [
+                  {
+                     "key_code": "down_arrow",
+                     "modifiers": [
+                        "command"
+                     ]
+                  }
+               ],
+               "type": "basic"
+            }
+         ]
+      },
+      {
+         "description": "[macboard] Right-Option+arrow (built-in) -> End [Only VS Code family -> line end]",
+         "manipulators": [
+            {
+               "conditions": [
+                  {
+                     "bundle_identifiers": [
+                        "^com\\.microsoft\\.VSCode",
+                        "^com\\.vscodium$",
+                        "^com\\.todesktop\\.230313mzl4w4u92$"
+                     ],
+                     "type": "frontmost_application_if"
+                  },
+                  {
+                     "identifiers": [
+                        {
+                           "is_built_in_keyboard": true
+                        }
+                     ],
+                     "type": "device_if"
+                  }
+               ],
+               "from": {
+                  "key_code": "right_arrow",
+                  "modifiers": {
+                     "mandatory": [
+                        "right_option"
+                     ],
+                     "optional": [
+                        "any"
+                     ]
+                  }
+               },
+               "to": [
+                  {
+                     "key_code": "right_arrow",
+                     "modifiers": [
+                        "command"
+                     ]
+                  }
+               ],
+               "type": "basic"
+            }
+         ]
+      },
+      {
+         "description": "[macboard] Right-Option+left_arrow (built-in) -> home",
+         "manipulators": [
+            {
+               "conditions": [
+                  {
+                     "identifiers": [
+                        {
+                           "is_built_in_keyboard": true
+                        }
+                     ],
+                     "type": "device_if"
+                  }
+               ],
+               "from": {
+                  "key_code": "left_arrow",
+                  "modifiers": {
+                     "mandatory": [
+                        "right_option"
+                     ],
+                     "optional": [
+                        "any"
+                     ]
+                  }
+               },
+               "to": [
+                  {
+                     "key_code": "home"
+                  }
+               ],
+               "type": "basic"
+            }
+         ]
+      },
+      {
+         "description": "[macboard] Right-Option+right_arrow (built-in) -> end",
+         "manipulators": [
+            {
+               "conditions": [
+                  {
+                     "identifiers": [
+                        {
+                           "is_built_in_keyboard": true
+                        }
+                     ],
+                     "type": "device_if"
+                  }
+               ],
+               "from": {
+                  "key_code": "right_arrow",
+                  "modifiers": {
+                     "mandatory": [
+                        "right_option"
+                     ],
+                     "optional": [
+                        "any"
+                     ]
+                  }
+               },
+               "to": [
+                  {
+                     "key_code": "end"
+                  }
+               ],
+               "type": "basic"
+            }
+         ]
+      },
+      {
+         "description": "[macboard] Right-Option+up_arrow (built-in) -> page_up",
+         "manipulators": [
+            {
+               "conditions": [
+                  {
+                     "identifiers": [
+                        {
+                           "is_built_in_keyboard": true
+                        }
+                     ],
+                     "type": "device_if"
+                  }
+               ],
+               "from": {
+                  "key_code": "up_arrow",
+                  "modifiers": {
+                     "mandatory": [
+                        "right_option"
+                     ],
+                     "optional": [
+                        "any"
+                     ]
+                  }
+               },
+               "to": [
+                  {
+                     "key_code": "page_up"
+                  }
+               ],
+               "type": "basic"
+            }
+         ]
+      },
+      {
+         "description": "[macboard] Right-Option+down_arrow (built-in) -> page_down",
+         "manipulators": [
+            {
+               "conditions": [
+                  {
+                     "identifiers": [
+                        {
+                           "is_built_in_keyboard": true
+                        }
+                     ],
+                     "type": "device_if"
+                  }
+               ],
+               "from": {
+                  "key_code": "down_arrow",
+                  "modifiers": {
+                     "mandatory": [
+                        "right_option"
+                     ],
+                     "optional": [
+                        "any"
+                     ]
+                  }
+               },
+               "to": [
+                  {
+                     "key_code": "page_down"
+                  }
+               ],
+               "type": "basic"
+            }
+         ]
+      },
+      {
          "description": "[macboard] Finder: Delete -> Move to Trash (Cmd+Delete)",
          "manipulators": [
             {
@@ -3354,34 +4426,6 @@
          ]
       },
       {
-         "description": "L (Win) [Sleep] [Always]",
-         "manipulators": [
-            {
-               "from": {
-                  "key_code": "l",
-                  "modifiers": {
-                     "mandatory": [
-                        "command"
-                     ],
-                     "optional": [
-                        "any"
-                     ]
-                  }
-               },
-               "to": [
-                  {
-                     "key_code": "power",
-                     "modifiers": [
-                        "control",
-                        "shift"
-                     ]
-                  }
-               ],
-               "type": "basic"
-            }
-         ]
-      },
-      {
          "description": "L (Alt+Ctrl) [Lock Screen] [Always]",
          "manipulators": [
             {
@@ -3403,35 +4447,6 @@
                      "modifiers": [
                         "control",
                         "command"
-                     ]
-                  }
-               ],
-               "type": "basic"
-            }
-         ]
-      },
-      {
-         "description": "L (Alt+Ctrl) [Sleep] [Always]",
-         "manipulators": [
-            {
-               "from": {
-                  "key_code": "l",
-                  "modifiers": {
-                     "mandatory": [
-                        "control",
-                        "option"
-                     ],
-                     "optional": [
-                        "any"
-                     ]
-                  }
-               },
-               "to": [
-                  {
-                     "key_code": "power",
-                     "modifiers": [
-                        "control",
-                        "shift"
                      ]
                   }
                ],

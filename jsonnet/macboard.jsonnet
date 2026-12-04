@@ -135,6 +135,39 @@ local auxKeys = [
 ];
 
 //-------------------------------------------------------------------//
+// BUILT-IN NAV KEYS: Globe is Control, so fn+arrows no longer give  //
+// Home/End/PgUp/PgDn. Right-Option+arrows do, on the built-in       //
+// keyboard only: each Home/End rule is cloned so the per-app        //
+// meaning carries over, then raw keys cover terminals and RDP.      //
+//-------------------------------------------------------------------//
+local builtInOnly = { type: 'device_if', identifiers: [{ is_built_in_keyboard: true }] };
+local navArrow = { home: 'left_arrow', end: 'right_arrow' };
+local builtInNav(rules) =
+  local onArrow(m) = m {
+    from+: {
+      key_code: navArrow[m.from.key_code],
+      modifiers+: { mandatory: std.get(m.from.modifiers, 'mandatory', []) + ['right_option'] },
+    },
+    conditions: std.get(m, 'conditions', []) + [builtInOnly],
+  };
+  [
+    r { description: '[macboard] Right-Option+arrow (built-in) -> ' + r.description, manipulators: [onArrow(m) for m in r.manipulators] }
+    for r in rules
+    if std.objectHas(navArrow, r.manipulators[0].from.key_code)
+  ] + [
+    k.rule('[macboard] Right-Option+' + a.arrow + ' (built-in) -> ' + a.key,
+           k.input(a.arrow, ['right_option']),
+           k.outputKey(a.key),
+           builtInOnly)
+    for a in [
+      { arrow: 'left_arrow', key: 'home' },
+      { arrow: 'right_arrow', key: 'end' },
+      { arrow: 'up_arrow', key: 'page_up' },
+      { arrow: 'down_arrow', key: 'page_down' },
+    ]
+  ];
+
+//-------------------------------------------------------------------//
 // FINDER: make the Windows Delete key remove files like on Windows. //
 // Plain forward-delete still works in text everywhere else.         //
 //-------------------------------------------------------------------//
@@ -201,6 +234,7 @@ function(has_alttab=false, shottr_capture=null)
   ];
   {
     title: 'macboard (Windows/Linux muscle memory)',
-    rules: mediaLayer + remoteScreenshotRules + screenshotRules(shottr_capture) + auxKeys + finderDelete
+    rules: mediaLayer + remoteScreenshotRules + screenshotRules(shottr_capture) + auxKeys
+           + builtInNav(ws.rules) + finderDelete
            + ws.rules + altTabRules,
   }

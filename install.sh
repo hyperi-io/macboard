@@ -74,12 +74,21 @@ jsonnet --tla-code "has_alttab=${HAS_ALTTAB}" \
         --tla-code "shottr_capture=${SHOTTR_CAPTURE}" \
         "${REPO_DIR}/jsonnet/macboard.jsonnet" > "${RENDERED}"
 
-if command -v karabiner_cli >/dev/null 2>&1; then
+# Karabiner-Elements 17 ships the CLI inside the app bundle, off PATH.
+KARABINER_CLI="$(command -v karabiner_cli || true)"
+for cli in "/Applications/Karabiner-Elements.app/Contents/Helpers/karabiner_cli" \
+           "/Library/Application Support/org.pqrs/Karabiner-Elements/bin/karabiner_cli"; do
+  [[ -z "${KARABINER_CLI}" && -x "${cli}" ]] && KARABINER_CLI="${cli}"
+done
+if [[ -n "${KARABINER_CLI}" ]]; then
   say "Linting with karabiner_cli…"
-  karabiner_cli --lint-complex-modifications "${RENDERED}"
+  "${KARABINER_CLI}" --lint-complex-modifications "${RENDERED}"
 else
   warn "karabiner_cli not found; skipping lint."
 fi
+
+say "Checking every key combo against tests/keymap.golden.tsv…"
+python3 "${REPO_DIR}/scripts/check_keymap.py" "${RENDERED}"
 
 # 3. Ensure the live config exists. merge_profile.py backs it up (timestamped) ONLY when
 #    it actually changes something, so re-running with nothing to do writes nothing.
