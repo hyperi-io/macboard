@@ -26,9 +26,9 @@ keyboard sends a *real* Ctrl — which macOS normally ignores for copy/paste —
 `Ctrl→Cmd` translation is exactly what makes `Ctrl+C` actually copy on it. The `Ctrl→Cmd`
 matrix applies to **both** the external PC keyboard and the MacBook's built-in keyboard
 identically, and follows you across undock / redock and hot-plugging. Swap your hands
-between the two keyboards mid-task and nothing changes under your fingers. (The one
-keyboard-specific tweak is `Alt+Tab` — see the table — because the built-in board's
-spacebar-adjacent key is Command, not Option.)
+between the two keyboards mid-task and nothing changes under your fingers. The
+keyboard-specific tweaks fill gaps on the built-in board: its spacebar-adjacent key is
+Command where a PC has Alt, and it has no PrtSc, Home, End, PgUp or PgDn.
 
 Built on [Karabiner-Elements](https://karabiner-elements.pqrs.org/) and a fork of
 [rux616/karabiner-windows-mode](https://github.com/rux616/karabiner-windows-mode).
@@ -46,10 +46,10 @@ Apple Silicon MacBook (tested on an M-series Air), recent macOS. **macOS only.**
 | **Right-Option + F1…F12** | Brightness ↓↑, Mission Control, Spotlight, keyboard backlight ↓↑, ⏮ ⏯ ⏭, mute, volume ↓↑. |
 | **Screenshots** | "PrintScreen" means **every** way of asking: the external QWERTY's `PrintScreen` key **and** the Mac's `Cmd+Shift+3/4/5`. If [Shottr](https://shottr.cc/) is installed it serves all of them — `Cmd+Shift+3` grabs the screen, `PrintScreen`/`Cmd+Shift+4`/`Cmd+Shift+5` grab an area — and it's launched if it was quit. The installer reads Shottr's *own* hotkeys (defaults `Cmd+Shift+2` area, `Cmd+Shift+1` full screen), so a custom binding is honoured. No Shottr, and `PrintScreen` opens the macOS screenshot toolbar while `Cmd+Shift+3/4/5` stay native. macboard never installs Shottr: install or remove it yourself, then re-run `./install.sh`. |
 | **Windows Delete key** | Forward-deletes in text (native); in **Finder**, `Delete` = move to Trash, `Shift+Delete` = delete immediately. On the built-in keyboard, `Right-Option+Backspace` = forward delete. |
-| **Windows nav keys** | `Home`/`End`, `Ctrl+←/→` (word jump), `Ctrl+Backspace/Delete` (word delete), `Alt+F4` (quit), etc. — from windows-mode. |
+| **Windows nav keys** | `Home`/`End`, `Ctrl+Left/Right` (word jump), `Ctrl+Backspace/Delete` (word delete), `Alt+F4` (quit), etc. -- from windows-mode. On the built-in keyboard, `Right-Option+Left/Right/Up/Down` = `Home`/`End`/`PgUp`/`PgDn`, with `Shift` and `Ctrl` working as on the real keys. |
 | **VS Code / Cursor** | Editor gets Windows-style **Ctrl shortcuts via `keybindings.json`** (additive; Cmd still works; your bindings win). The **Claude Code panel** additionally gets `Ctrl+C/X/Z/A` (copy/cut/undo/select-all) and `Home`/`End` at the Karabiner level, because its webview input can't be reached by `keybindings.json`. The **integrated terminal** is best-effort (selection-aware `Ctrl+C` copy, else SIGINT). |
 | **Alt+Tab** | Per-**window** switching via the [AltTab](https://alt-tab-macos.netlify.app/) app (installed by the installer). When AltTab is installed and running, `Alt+Tab` (`Option+Tab`) is left **raw** for it; otherwise the config falls back to `Option+Tab → Cmd+Tab` (the macOS per-app switcher). On the **built-in keyboard** (whose spacebar-adjacent key is Command, not Option) `Cmd+Tab` is redirected to `Option+Tab` so it reaches AltTab too — scoped to the built-in keyboard, so the external QWERTY is untouched. |
-| **Remote desktop (Thincast, Citrix, MS RDP)** | Exempt from the matrix -- keys pass through **raw** so the remote Linux/Windows session handles them natively. That includes the screenshot keys, so `PrintScreen` no longer fires a Mac screenshot. macOS has no PrtSc key code, so it arrives in the session as F13 and the remote end has to map it. `Cmd+Shift+3/4/5` also send F13 there, so the built-in keyboard has a PrtSc too. `Globe->Control` still applies, so Globe stays your Ctrl *into* the session. |
+| **Remote desktop and VMs (Thincast, Citrix, Windows App, Horizon, Parallels, Fusion, UTM)** | Exempt from the matrix -- keys pass through **raw** so the remote Linux/Windows session handles them natively. Tapping Win opens the remote's launcher, not Spotlight. `PrintScreen` arrives as F13, because macOS has no PrtSc key code, so the remote end has to map it. `Globe->Control` still applies, so Globe stays your Ctrl *into* the session. On the built-in keyboard the left Cmd and Option swap, so the key beside the spacebar is Alt and Option is Win, as on a PC. `Option+L` locks the Mac, and `Cmd+Shift+3/4/5` send F13 for a remote screenshot. |
 
 ### Why a "matrix" and not just a key swap?
 
@@ -81,11 +81,12 @@ The installer is idempotent and:
    with a single pristine macboard profile (other profiles / per-device settings dropped;
    Karabiner re-detects devices automatically).
 5. Sets the top row to standard F1–F12 (`fnState`).
-6. Disables the macOS **"Move left/right a space"** shortcut so `Ctrl+←/→` reaches the
-   terminal (word-jump) instead of switching Spaces.
+6. Disables the macOS **"Move left/right a space"**, **Mission Control** (`Ctrl+Up`),
+   **Application windows** (`Ctrl+Down`) and **Show Desktop** (`F11`) shortcuts, so those keys
+   reach the app or remote session. Mission Control stays on `Right-Option+F3`.
 7. Adds Windows-style **Ctrl keybindings to VS Code / Cursor** (`keybindings.json`) —
-   additive: your Cmd shortcuts and your own bindings are kept, the integrated terminal
-   stays raw. Skipped if neither is installed.
+   additive: your Cmd shortcuts and your own bindings are kept, and the integrated terminal
+   keeps the shell's `Ctrl` keys. Skipped if neither is installed.
 8. Copies [`shell/macboard.zsh`](shell/macboard.zsh) to `~/.config/macboard/` and sources
    that copy from your **`~/.zshrc`**, so terminal word/line motion (`Ctrl+Left/Right`,
    `Home`/`End`) loads in every new shell and survives the clone being moved or deleted.
@@ -97,8 +98,8 @@ backed up only when it's modified — so repeat runs are no-ops, not a pile of b
 Grant Karabiner **Input Monitoring** / **Accessibility** permission if prompted.
 
 > ⚠️ **Log out and back in (or restart) after installing.** macOS only applies the
-> F-key (`fnState`) and the Spaces-shortcut changes at login — until you do, the top row
-> and `Ctrl+←/→` won't behave yet.
+> F-key (`fnState`) and system-shortcut changes at login -- until you do, the top row,
+> `F11` and `Ctrl+arrows` won't behave yet.
 
 The installer adds the shell-bindings `source` line to your `~/.zshrc` automatically (step 8
 above). To wire it up by hand — or in a different shell rc — add:
@@ -116,8 +117,8 @@ After editing `shell/macboard.zsh` in the repo, refresh the copy with
 ./uninstall.sh
 ```
 
-Restores the most recent pre-install backup, reverts the F-key (`fnState`) and
-**"Move left/right a space"** settings, removes the `macboard.zsh` source line from your
+Restores the most recent pre-install backup, reverts the F-key (`fnState`), Spaces,
+Mission Control and Show Desktop shortcuts, removes the `macboard.zsh` source line from your
 `~/.zshrc` and deletes `~/.config/macboard/macboard.zsh`. (Karabiner-Elements and AltTab
 themselves are left installed.)
 
@@ -129,18 +130,23 @@ media layer, screenshot keys, Finder delete, the AltTab fallback) layered on the
 takes two top-level args, both set by the installer from what it detects: `has_alttab`
 (default `false`) and `shottr_capture` (default `null`, else the hotkey object that
 [`scripts/shottr_hotkey.py`](scripts/shottr_hotkey.py) reads out of Shottr's prefs).
-Edit, then re-run `./install.sh`.
+Edit, then re-run `./install.sh`. It first runs
+[`scripts/check_keymap.py`](scripts/check_keymap.py), which replays every combo in
+[`tests/keymap.golden.tsv`](tests/keymap.golden.tsv) (both keyboards, Mac apps, VS Code
+surfaces, a remote desktop) and stops on a changed row, a shadowed rule or one that can
+never fire. For an intended change run `python3 scripts/check_keymap.py --update` and
+review the golden diff.
 
 ## Caveats
 
 - It's **SIGINT** (interrupt), which is the correct Linux `Ctrl+C` behavior — not
   literally SIGTERM.
 - The full matrix overrides some macOS Control defaults in GUI apps (e.g. `Ctrl+A` =
-  Select All instead of start-of-line). Mission Control (`Ctrl+↑`), `Ctrl+click`, and
-  lock (`Ctrl+Cmd+Q`) still work.
-- macboard **disables the macOS "Move left/right a space" shortcut** so `Ctrl+←/→` is
-  free for word-jump (you lose Ctrl+arrow Space-switching — use a swipe / Mission Control,
-  or remap it). **Requires a logout/restart** to take effect.
+  Select All instead of start-of-line). `Ctrl+click` and lock (`Ctrl+Cmd+Q`) still work.
+- macboard **disables the macOS Spaces, Mission Control, Application windows and Show
+  Desktop shortcuts** so `Ctrl+arrows` and `F11` reach apps and remote sessions. Use a
+  swipe or `Right-Option+F3` for Mission Control. **Requires a logout/restart** to take
+  effect.
 - **Terminal** word/line motion (`Ctrl+←/→`, `Ctrl+Backspace/Delete`, `Home`/`End`) comes
   from the shell bindings in [`shell/macboard.zsh`](shell/macboard.zsh), which the installer
   copies to `~/.config/macboard/` and sources from `~/.zshrc`. New shells pick it up automatically; `source ~/.zshrc` in any
@@ -151,10 +157,9 @@ Edit, then re-run `./install.sh`.
 - **AltTab grabs `Option+Tab` globally**, so inside a remote-desktop client (Thincast/RDP)
   it fires the *Mac's* window switcher rather than sending `Alt+Tab` to the remote. Add the
   client under AltTab → **Exceptions** if you want `Alt+Tab` to reach the session.
-- On the **built-in keyboard** the `fn`/Globe layer is gone (it's now Control), so the keys
-  it used to produce are unavailable: `fn+Delete` forward-delete → use `Right-Option+Backspace`;
-  and there are no `Home`/`End`/`PgUp`/`PgDn` keys → use `Cmd+←/→` for line start/end and the
-  trackpad to scroll. (On an external PC keyboard those keys exist and work.)
+- On the **built-in keyboard** Globe is Control, so there is no `fn` layer. Forward delete
+  is `Right-Option+Backspace` and `Home`/`End`/`PgUp`/`PgDn` are `Right-Option+arrows`.
+  (An external PC keyboard has those keys.)
 
 ## License
 

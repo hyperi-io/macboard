@@ -292,6 +292,219 @@
          ]
       },
       {
+         "description": "[macboard] Remote (built-in): Cmd -> Alt",
+         "manipulators": [
+            {
+               "conditions": [
+                  {
+                     "bundle_identifiers": [
+                        "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
+                        "^com\\.parallels\\.desktop\\.console$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
+                        "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
+                        "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
+                        "^com\\.thincast\\.rdc\\.app$",
+                        "^com\\.thincast\\.client\\.rdwebaccessclient$"
+                     ],
+                     "file_paths": [
+                        "Chrome Remote Desktop\\.app"
+                     ],
+                     "type": "frontmost_application_if"
+                  },
+                  {
+                     "identifiers": [
+                        {
+                           "is_built_in_keyboard": true
+                        }
+                     ],
+                     "type": "device_if"
+                  }
+               ],
+               "from": {
+                  "key_code": "left_command",
+                  "modifiers": {
+                     "optional": [
+                        "any"
+                     ]
+                  }
+               },
+               "to": [
+                  {
+                     "key_code": "left_option"
+                  }
+               ],
+               "type": "basic"
+            }
+         ]
+      },
+      {
+         "description": "[macboard] Remote (built-in): Option -> Win",
+         "manipulators": [
+            {
+               "conditions": [
+                  {
+                     "bundle_identifiers": [
+                        "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
+                        "^com\\.parallels\\.desktop\\.console$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
+                        "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
+                        "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
+                        "^com\\.thincast\\.rdc\\.app$",
+                        "^com\\.thincast\\.client\\.rdwebaccessclient$"
+                     ],
+                     "file_paths": [
+                        "Chrome Remote Desktop\\.app"
+                     ],
+                     "type": "frontmost_application_if"
+                  },
+                  {
+                     "identifiers": [
+                        {
+                           "is_built_in_keyboard": true
+                        }
+                     ],
+                     "type": "device_if"
+                  }
+               ],
+               "from": {
+                  "key_code": "left_option",
+                  "modifiers": {
+                     "optional": [
+                        "any"
+                     ]
+                  }
+               },
+               "to": [
+                  {
+                     "key_code": "left_command"
+                  }
+               ],
+               "type": "basic"
+            }
+         ]
+      },
+      {
+         "description": "[macboard] Remote (built-in): Option+L -> Lock the Mac",
+         "manipulators": [
+            {
+               "conditions": [
+                  {
+                     "bundle_identifiers": [
+                        "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
+                        "^com\\.parallels\\.desktop\\.console$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
+                        "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
+                        "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
+                        "^com\\.thincast\\.rdc\\.app$",
+                        "^com\\.thincast\\.client\\.rdwebaccessclient$"
+                     ],
+                     "file_paths": [
+                        "Chrome Remote Desktop\\.app"
+                     ],
+                     "type": "frontmost_application_if"
+                  },
+                  {
+                     "identifiers": [
+                        {
+                           "is_built_in_keyboard": true
+                        }
+                     ],
+                     "type": "device_if"
+                  }
+               ],
+               "from": {
+                  "key_code": "l",
+                  "modifiers": {
+                     "mandatory": [
+                        "left_option"
+                     ],
+                     "optional": [
+                        "any"
+                     ]
+                  }
+               },
+               "to": [
+                  {
+                     "key_code": "q",
+                     "modifiers": [
+                        "control",
+                        "command"
+                     ]
+                  }
+               ],
+               "type": "basic"
+            }
+         ]
+      },
+      {
+         "description": "[macboard] Remote (built-in): Cmd+L -> Alt+L",
+         "manipulators": [
+            {
+               "conditions": [
+                  {
+                     "bundle_identifiers": [
+                        "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
+                        "^com\\.parallels\\.desktop\\.console$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
+                        "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
+                        "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
+                        "^com\\.thincast\\.rdc\\.app$",
+                        "^com\\.thincast\\.client\\.rdwebaccessclient$"
+                     ],
+                     "file_paths": [
+                        "Chrome Remote Desktop\\.app"
+                     ],
+                     "type": "frontmost_application_if"
+                  },
+                  {
+                     "identifiers": [
+                        {
+                           "is_built_in_keyboard": true
+                        }
+                     ],
+                     "type": "device_if"
+                  }
+               ],
+               "from": {
+                  "key_code": "l",
+                  "modifiers": {
+                     "mandatory": [
+                        "left_command"
+                     ],
+                     "optional": [
+                        "any"
+                     ]
+                  }
+               },
+               "to": [
+                  {
+                     "key_code": "l",
+                     "modifiers": [
+                        "option"
+                     ]
+                  }
+               ],
+               "type": "basic"
+            }
+         ]
+      },
+      {
          "description": "[macboard] Cmd+Shift+3 -> F13 (PrtSc) [remote desktops, built-in keyboard]",
          "manipulators": [
             {
@@ -299,7 +512,10 @@
                   {
                      "bundle_identifiers": [
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$"
                      ],
@@ -346,7 +562,10 @@
                   {
                      "bundle_identifiers": [
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$"
                      ],
@@ -393,7 +612,10 @@
                   {
                      "bundle_identifiers": [
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$"
                      ],
@@ -441,9 +663,13 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$"
                      ],
@@ -507,7 +733,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -519,7 +746,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -579,7 +809,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -591,7 +822,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -650,7 +884,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -662,7 +897,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -720,7 +958,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -732,7 +971,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -789,7 +1031,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -801,7 +1044,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -861,7 +1107,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -873,7 +1120,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -932,7 +1182,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -944,7 +1195,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -1002,7 +1256,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -1014,7 +1269,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -1791,7 +2049,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -1803,7 +2062,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -1852,7 +2114,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -1864,7 +2127,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -1913,7 +2179,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -1925,7 +2192,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -1976,7 +2246,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -1988,7 +2259,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -2038,7 +2312,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -2050,7 +2325,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -2099,7 +2377,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -2111,7 +2390,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -2157,7 +2439,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -2169,7 +2452,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -2220,7 +2506,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -2232,7 +2519,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -2282,7 +2572,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -2294,7 +2585,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -2343,7 +2637,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -2355,7 +2650,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -2407,12 +2705,16 @@
                         "^com\\.github\\.wez\\.wezterm$",
                         "^com\\.mitchellh\\.ghostty$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$"
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$"
                      ],
                      "file_paths": [
                         "Chrome Remote Desktop\\.app"
@@ -2458,12 +2760,16 @@
                         "^com\\.github\\.wez\\.wezterm$",
                         "^com\\.mitchellh\\.ghostty$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$"
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$"
                      ],
                      "file_paths": [
                         "Chrome Remote Desktop\\.app"
@@ -2511,12 +2817,16 @@
                         "^com\\.github\\.wez\\.wezterm$",
                         "^com\\.mitchellh\\.ghostty$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$"
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$"
                      ],
                      "file_paths": [
                         "Chrome Remote Desktop\\.app"
@@ -2562,12 +2872,16 @@
                         "^com\\.github\\.wez\\.wezterm$",
                         "^com\\.mitchellh\\.ghostty$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$"
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$"
                      ],
                      "file_paths": [
                         "Chrome Remote Desktop\\.app"
@@ -2615,12 +2929,16 @@
                         "^com\\.github\\.wez\\.wezterm$",
                         "^com\\.mitchellh\\.ghostty$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$"
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$"
                      ],
                      "file_paths": [
                         "Chrome Remote Desktop\\.app"
@@ -2666,12 +2984,16 @@
                         "^com\\.github\\.wez\\.wezterm$",
                         "^com\\.mitchellh\\.ghostty$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$"
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$"
                      ],
                      "file_paths": [
                         "Chrome Remote Desktop\\.app"
@@ -2711,7 +3033,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -2723,7 +3046,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -2772,7 +3098,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -2784,7 +3111,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -2835,7 +3165,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -2847,7 +3178,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -2896,7 +3230,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -2908,7 +3243,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -2957,7 +3295,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -2969,7 +3308,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -3018,7 +3360,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -3030,7 +3373,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -3079,7 +3425,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -3091,7 +3438,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -3140,7 +3490,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -3152,7 +3503,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -3201,7 +3555,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -3213,7 +3568,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -3262,7 +3620,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -3274,7 +3633,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -3323,7 +3685,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -3335,7 +3698,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -3384,7 +3750,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -3396,7 +3763,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -3445,7 +3815,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -3457,7 +3828,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -3506,7 +3880,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -3518,7 +3893,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -3573,12 +3951,19 @@
                         "^com\\.github\\.wez\\.wezterm$",
                         "^com\\.mitchellh\\.ghostty$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$"
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
+                        "^com\\.microsoft\\.VSCode",
+                        "^com\\.vscodium$",
+                        "^com\\.todesktop\\.230313mzl4w4u92$"
                      ],
                      "file_paths": [
                         "Chrome Remote Desktop\\.app"
@@ -3618,7 +4003,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -3630,7 +4016,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -3679,7 +4068,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -3691,7 +4081,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -3740,7 +4133,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -3752,7 +4146,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -3801,7 +4198,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -3813,7 +4211,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -3862,7 +4263,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -3874,7 +4276,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -3923,7 +4328,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -3935,7 +4341,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -3982,7 +4391,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -3994,7 +4404,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$",
                         "^com\\.alacritty$",
@@ -4040,9 +4453,13 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$"
                      ],
@@ -4081,9 +4498,13 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$"
                      ],
@@ -4122,9 +4543,13 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$"
                      ],
@@ -4163,9 +4588,13 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$"
                      ],
@@ -4204,9 +4633,13 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$"
                      ],
@@ -4245,9 +4678,13 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$"
                      ],
@@ -4286,9 +4723,13 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$"
                      ],
@@ -4327,9 +4768,13 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$"
                      ],
@@ -4368,9 +4813,13 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$"
                      ],
@@ -4401,9 +4850,30 @@
          ]
       },
       {
-         "description": "Win [Open Spotlight] [Always]",
+         "description": "Win [Open Spotlight] [not in remote desktops or VMs, where Win is the remote Start key]",
          "manipulators": [
             {
+               "conditions": [
+                  {
+                     "bundle_identifiers": [
+                        "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
+                        "^com\\.parallels\\.desktop\\.console$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
+                        "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
+                        "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
+                        "^com\\.thincast\\.rdc\\.app$",
+                        "^com\\.thincast\\.client\\.rdwebaccessclient$"
+                     ],
+                     "file_paths": [
+                        "Chrome Remote Desktop\\.app"
+                     ],
+                     "type": "frontmost_application_unless"
+                  }
+               ],
                "from": {
                   "key_code": "left_command"
                },
@@ -4589,7 +5059,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -4601,7 +5072,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$"
                      ],
@@ -4643,7 +5117,8 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^org\\.gnu\\.emacs$",
                         "^org\\.gnu\\.Emacs$",
                         "^com\\.jetbrains",
@@ -4655,7 +5130,10 @@
                         "^com\\.ScooterSoftware",
                         "^dev\\.zed\\.Zed$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$"
                      ],
@@ -4679,193 +5157,6 @@
                "to": [
                   {
                      "key_code": "q",
-                     "modifiers": [
-                        "command"
-                     ]
-                  }
-               ],
-               "type": "basic"
-            }
-         ]
-      },
-      {
-         "description": "C (Ctrl) [Only VS Code family -> copy in the Claude Code panel]",
-         "manipulators": [
-            {
-               "conditions": [
-                  {
-                     "bundle_identifiers": [
-                        "^com\\.microsoft\\.VSCode",
-                        "^com\\.vscodium$",
-                        "^com\\.todesktop\\.230313mzl4w4u92$"
-                     ],
-                     "type": "frontmost_application_if"
-                  }
-               ],
-               "from": {
-                  "key_code": "c",
-                  "modifiers": {
-                     "mandatory": [
-                        "control"
-                     ],
-                     "optional": [
-                        "any"
-                     ]
-                  }
-               },
-               "to": [
-                  {
-                     "key_code": "c",
-                     "modifiers": [
-                        "command"
-                     ]
-                  }
-               ],
-               "type": "basic"
-            }
-         ]
-      },
-      {
-         "description": "X (Ctrl) [Only VS Code family]",
-         "manipulators": [
-            {
-               "conditions": [
-                  {
-                     "bundle_identifiers": [
-                        "^com\\.microsoft\\.VSCode",
-                        "^com\\.vscodium$",
-                        "^com\\.todesktop\\.230313mzl4w4u92$"
-                     ],
-                     "type": "frontmost_application_if"
-                  }
-               ],
-               "from": {
-                  "key_code": "x",
-                  "modifiers": {
-                     "mandatory": [
-                        "control"
-                     ],
-                     "optional": [
-                        "any"
-                     ]
-                  }
-               },
-               "to": [
-                  {
-                     "key_code": "x",
-                     "modifiers": [
-                        "command"
-                     ]
-                  }
-               ],
-               "type": "basic"
-            }
-         ]
-      },
-      {
-         "description": "Z (Ctrl+Shift) [Only VS Code family -> redo]",
-         "manipulators": [
-            {
-               "conditions": [
-                  {
-                     "bundle_identifiers": [
-                        "^com\\.microsoft\\.VSCode",
-                        "^com\\.vscodium$",
-                        "^com\\.todesktop\\.230313mzl4w4u92$"
-                     ],
-                     "type": "frontmost_application_if"
-                  }
-               ],
-               "from": {
-                  "key_code": "z",
-                  "modifiers": {
-                     "mandatory": [
-                        "control",
-                        "shift"
-                     ],
-                     "optional": [
-                        "any"
-                     ]
-                  }
-               },
-               "to": [
-                  {
-                     "key_code": "z",
-                     "modifiers": [
-                        "command",
-                        "shift"
-                     ]
-                  }
-               ],
-               "type": "basic"
-            }
-         ]
-      },
-      {
-         "description": "Z (Ctrl) [Only VS Code family]",
-         "manipulators": [
-            {
-               "conditions": [
-                  {
-                     "bundle_identifiers": [
-                        "^com\\.microsoft\\.VSCode",
-                        "^com\\.vscodium$",
-                        "^com\\.todesktop\\.230313mzl4w4u92$"
-                     ],
-                     "type": "frontmost_application_if"
-                  }
-               ],
-               "from": {
-                  "key_code": "z",
-                  "modifiers": {
-                     "mandatory": [
-                        "control"
-                     ],
-                     "optional": [
-                        "any"
-                     ]
-                  }
-               },
-               "to": [
-                  {
-                     "key_code": "z",
-                     "modifiers": [
-                        "command"
-                     ]
-                  }
-               ],
-               "type": "basic"
-            }
-         ]
-      },
-      {
-         "description": "A (Ctrl) [Only VS Code family -> select all]",
-         "manipulators": [
-            {
-               "conditions": [
-                  {
-                     "bundle_identifiers": [
-                        "^com\\.microsoft\\.VSCode",
-                        "^com\\.vscodium$",
-                        "^com\\.todesktop\\.230313mzl4w4u92$"
-                     ],
-                     "type": "frontmost_application_if"
-                  }
-               ],
-               "from": {
-                  "key_code": "a",
-                  "modifiers": {
-                     "mandatory": [
-                        "control"
-                     ],
-                     "optional": [
-                        "any"
-                     ]
-                  }
-               },
-               "to": [
-                  {
-                     "key_code": "a",
                      "modifiers": [
                         "command"
                      ]
@@ -5329,9 +5620,13 @@
                      "bundle_identifiers": [
                         "^org\\.virtualbox\\.app\\.VirtualBoxVM$",
                         "^com\\.parallels\\.desktop\\.console$",
-                        "^org\\.vmware\\.fusion$",
+                        "^com\\.vmware\\.fusion$",
+                        "^com\\.utmapp\\.UTM$",
                         "^com\\.citrix\\.XenAppViewer$",
+                        "^com\\.citrix\\.receiver\\.icaviewer\\.mac$",
                         "^com\\.microsoft\\.rdc\\.macos$",
+                        "^com\\.vmware\\.horizon$",
+                        "^com\\.omnissa\\.horizon\\.client\\.mac$",
                         "^com\\.thincast\\.rdc\\.app$",
                         "^com\\.thincast\\.client\\.rdwebaccessclient$"
                      ],

@@ -24,18 +24,22 @@ local unless_remoteDesktop_hypervisor = k.condition(
   file_paths.remoteDesktops
 );
 
-// Windows word-motion + plain-Ctrl+V paste fire in normal apps AND the VS Code family
-// (the Claude Code panel + editor, and -- best effort -- VS Code's integrated terminal),
-// translating Ctrl+arrow -> Option+arrow and Ctrl+V -> Cmd+V for inputs that honour Mac
-// motion but ignore raw Ctrl. They are DELIBERATELY excluded from SYSTEM terminal emulators
-// (Terminal.app/Ghostty): those stay PURE LINUX -- raw Ctrl reaches the shell/Claude TUI
-// where readline + shell/macboard.zsh handle word-motion exactly as on Linux, and plain
-// Ctrl+V stays quoted-insert (paste is Ctrl+Shift+V). Remote desktops + hypervisors keep
-// raw Ctrl too (they're literally Windows). Ctrl+C/X/Z/A copy/cut/undo/select-all live in
-// the separate VS Code-family rules; Ctrl+Shift+C/V + Ctrl/Shift+Insert handle terminals.
+// Windows word-motion fires in normal apps AND the VS Code family, translating Ctrl+arrow ->
+// Option+arrow for inputs that honour Mac motion but ignore raw Ctrl. System terminals stay
+// pure Linux: raw Ctrl reaches the shell, where readline + shell/macboard.zsh handle it.
+// Remote desktops + hypervisors keep raw Ctrl too.
 local unless_systemTerminal = k.condition(
   'unless',
   bundle.terminalEmulators + bundle.remoteDesktops + bundle.hypervisors,
+  file_paths.remoteDesktops
+);
+
+// Ctrl+V also stays raw in the VS Code family, whose keybindings.json pastes in the editor,
+// the Claude Code panel and the terminal. Karabiner sees only the app, not which of those
+// has focus.
+local unless_systemTerminal_vscode = k.condition(
+  'unless',
+  bundle.terminalEmulators + bundle.remoteDesktops + bundle.hypervisors + bundle.vscodeFamily,
   file_paths.remoteDesktops
 );
 
@@ -45,13 +49,9 @@ local unless_systemTerminal = k.condition(
 // (the Linux-terminal convention). Normal apps don't need it -- they copy with plain Ctrl+C.
 local if_terminal_or_ide = k.condition('if', bundle.terminalEmulators + bundle.ides);
 
-// The VS Code family hosts the Claude Code panel, whose webview input can't be reached by
-// VS Code's own keybindings -- so we give it the full Windows edit cluster (Ctrl+C copy,
-// Ctrl+X cut, Ctrl+Z/Shift+Z undo/redo, Ctrl+A select-all) at the Karabiner layer. Scoped
-// to VS Code/Cursor ONLY (not the wider `ides` bundle): Karabiner can't tell the panel
-// from VS Code's integrated terminal, so this DOES cost Ctrl+C=interrupt there -- the user
-// runs shells in standalone terminal emulators (Terminal.app/Ghostty), where Ctrl+C stays
-// raw, so that trade is accepted. Ctrl+V paste is already handled by ide_terminal_safe.
+// The VS Code family (VS Code, VSCodium, Cursor) gets Home/End here because the Claude Code
+// panel's text box ignores them. Ctrl+C/X/Z/A stay raw so keybindings.json can copy in the
+// editor and panel and still send interrupt, suspend and line-start to the terminal.
 local if_vscode_family = k.condition('if', bundle.vscodeFamily);
 
 //------//
@@ -200,7 +200,7 @@ local if_vscode_family = k.condition('if', bundle.vscodeFamily);
     k.rule('V (Ctrl)',
            k.input('v', ['control']),
            k.outputKey('v', ['command']),
-           unless_systemTerminal),
+           unless_systemTerminal_vscode),
     k.rule('W (Ctrl)',
            k.input('w', ['control']),
            k.outputKey('w', ['command']),
@@ -267,12 +267,13 @@ local if_vscode_family = k.condition('if', bundle.vscodeFamily);
            k.runDockedApp('7'),
            unless_remoteDesktop_hypervisor),
     ////////////////////////////////////////////////////////////////////////////////////////////////
-    k.rule('Win [Open Spotlight] [Always]',
+    k.rule('Win [Open Spotlight] [not in remote desktops or VMs, where Win is the remote Start key]',
            k.input('left_command', key_is_modifier=true),
            [
              k.outputKey('left_command', output_type='to'),
              k.outputKey('spotlight', output_type='to_if_alone', key_code='apple_vendor_keyboard_key_code'),
-           ]),
+           ],
+           unless_remoteDesktop_hypervisor),
     k.rule('L (Win) [Lock Screen] [Always]',
            k.input('l', ['command']),
            k.outputKey('q', ['control', 'command'])),
@@ -297,28 +298,6 @@ local if_vscode_family = k.condition('if', bundle.vscodeFamily);
            k.outputKey('q', ['command']),
            unless_hypervisor_ide_remoteDesktop),
     ////////////////////////////////////////////////////////////////////////////////////////////////
-    // Windows edit cluster for the Claude Code panel (VS Code family only). Ctrl+V paste is
-    // already covered by ide_terminal_safe; these add copy/cut/undo/redo/select-all.
-    k.rule('C (Ctrl) [Only VS Code family -> copy in the Claude Code panel]',
-           k.input('c', ['control']),
-           k.outputKey('c', ['command']),
-           if_vscode_family),
-    k.rule('X (Ctrl) [Only VS Code family]',
-           k.input('x', ['control']),
-           k.outputKey('x', ['command']),
-           if_vscode_family),
-    k.rule('Z (Ctrl+Shift) [Only VS Code family -> redo]',
-           k.input('z', ['control', 'shift']),
-           k.outputKey('z', ['command', 'shift']),
-           if_vscode_family),
-    k.rule('Z (Ctrl) [Only VS Code family]',
-           k.input('z', ['control']),
-           k.outputKey('z', ['command']),
-           if_vscode_family),
-    k.rule('A (Ctrl) [Only VS Code family -> select all]',
-           k.input('a', ['control']),
-           k.outputKey('a', ['command']),
-           if_vscode_family),
     // Home/End for the Claude Code editable text box (dead there natively). Mac-native line/
     // input motion; VS Code family only so Emacs/Kitty + system terminals keep raw Home/End.
     // MOST-SPECIFIC FIRST: bare Home/End match any extra modifiers, so the Ctrl/Shift

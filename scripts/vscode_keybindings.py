@@ -35,21 +35,19 @@ def b(key, command, when=None):
 
 
 # Editor / input context that still excludes the integrated terminal.
-TXT = f"textInputFocus && {NT}"
-EDIT = f"textInputFocus && !editorReadonly && {NT}"
-ED = f"editorTextFocus && {NT}"
 EDW = f"editorTextFocus && !editorReadonly && {NT}"
 
 BINDINGS = [
-    # --- clipboard & selection (editor/inputs only; terminal stays raw) ---
-    b("ctrl+c", "editor.action.clipboardCopyAction", TXT),
-    b("ctrl+x", "editor.action.clipboardCutAction", EDIT),
-    b("ctrl+v", "editor.action.clipboardPasteAction", EDIT),
-    b("ctrl+a", "editor.action.selectAll", ED),
-    # --- undo / redo ---
-    b("ctrl+z", "undo", EDIT),
-    b("ctrl+shift+z", "redo", EDIT),
-    b("ctrl+y", "redo", EDIT),
+    # --- clipboard, selection, undo: everywhere but the terminal, the Claude Code panel
+    # included. Karabiner leaves these keys raw in VS Code, so the terminal gets the shell's
+    # interrupt, suspend, line-start and Ctrl+X chords. ---
+    b("ctrl+c", "editor.action.clipboardCopyAction", NT),
+    b("ctrl+x", "editor.action.clipboardCutAction", NT),
+    b("ctrl+v", "editor.action.clipboardPasteAction", NT),
+    b("ctrl+a", "editor.action.selectAll", NT),
+    b("ctrl+z", "undo", NT),
+    b("ctrl+shift+z", "redo", NT),
+    b("ctrl+y", "redo", NT),
     # --- find / replace ---
     b("ctrl+f", "actions.find", NT),
     b("ctrl+h", "editor.action.startFindReplaceAction", NT),

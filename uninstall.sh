@@ -33,7 +33,7 @@ fi
 say "Reverting top row to media keys (fnState)…"
 defaults write -g com.apple.keyboard.fnState -bool false
 
-say "Restoring Ctrl+←/→ Spaces switching…"
+say "Restoring Spaces, Mission Control and Show Desktop shortcuts…"
 python3 - <<'PY'
 import subprocess, plistlib
 dom = "com.apple.symbolichotkeys"
@@ -44,6 +44,9 @@ for k in ("79", "80", "81", "82"):  # Move left/right a space
     entry = sk.get(k) if isinstance(sk.get(k), dict) else {}
     entry["enabled"] = True
     sk[k] = entry
+# Mission Control, Application windows, Show Desktop: an absent entry is the macOS default.
+for k in ("32", "33", "34", "35", "36", "37"):
+    sk.pop(k, None)
 subprocess.run(["defaults", "import", dom, "-"], input=plistlib.dumps(data))
 PY
 /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u 2>/dev/null || true

@@ -9,8 +9,10 @@
     '^org\\.virtualbox\\.app\\.VirtualBoxVM$',
     // Parallels
     '^com\\.parallels\\.desktop\\.console$',
-    // VMWare Fusion
-    '^org\\.vmware\\.fusion$',
+    // VMware Fusion
+    '^com\\.vmware\\.fusion$',
+    // UTM
+    '^com\\.utmapp\\.UTM$',
   ],
 
   // bundle identifiers for IDE applications
@@ -51,10 +53,14 @@
 
   // bundle identifiers for remote desktop applications
   remoteDesktops: [
-    // Citrix XenAppViewer
+    // Citrix Viewer: XenAppViewer (old), Citrix Workspace (current)
     '^com\\.citrix\\.XenAppViewer$',
-    // Microsoft Remote Desktop Connection
+    '^com\\.citrix\\.receiver\\.icaviewer\\.mac$',
+    // Microsoft Windows App (formerly Remote Desktop)
     '^com\\.microsoft\\.rdc\\.macos$',
+    // VMware Horizon Client, renamed Omnissa Horizon
+    '^com\\.vmware\\.horizon$',
+    '^com\\.omnissa\\.horizon\\.client\\.mac$',
     // Thincast Remote Desktop Client
     '^com\\.thincast\\.rdc\\.app$',
     // Thincast RD WebAccess Client

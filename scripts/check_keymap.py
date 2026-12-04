@@ -59,11 +59,14 @@ SURFACES = {
         "editorLangId": "markdown",
     },
     "terminal": {"terminalFocus": True},
+    # The Claude Code panel is a webview: no editor or terminal focus keys.
+    "panel": {},
 }
 APPS = [
     ("VSCode-editor", VSCODE, "editor"),
     ("VSCode-markdown", VSCODE, "markdown"),
     ("VSCode-terminal", VSCODE, "terminal"),
+    ("VSCode-panel", VSCODE, "panel"),
     ("Ghostty", "com.mitchellh.ghostty", None),
     ("Brave", "com.brave.Browser", None),
     ("Slack", "com.tinyspeck.slackmacgap", None),
@@ -100,6 +103,10 @@ CHORDS = [
     ("tab", {A}),
     ("tab", {W}),
     ("f4", {A}),
+    ("f4", {W}),
+    ("left_arrow", {W}),
+    ("l", {A}),
+    ("left_option", set()),
     ("f1", set()),
     ("f5", set()),
     ("f11", set()),
@@ -202,8 +209,8 @@ def output(m: dict, extra: set) -> str:
     return " ".join(parts)
 
 
-def fire(rules: list, key: str, held: set, bundle: str, built_in: bool) -> str:
-    """Return what Karabiner sends for the chord. The first matching manipulator wins."""
+def match(rules: list, key: str, held: set, bundle: str, built_in: bool) -> tuple:
+    """Return (manipulator, unconsumed modifiers) for the first match, else (None, held)."""
     for r in rules:
         for m in r["manipulators"]:
             f = m["from"]
@@ -212,18 +219,37 @@ def fire(rules: list, key: str, held: set, bundle: str, built_in: bool) -> str:
             mods = f.get("modifiers", {})
             used = set()
             for x in mods.get("mandatory", []):
-                match = held & GROUP.get(x, {x})
-                if not match:
+                hit = held & GROUP.get(x, {x})
+                if not hit:
                     break
-                used |= match
+                used |= hit
             else:
                 extra = held - used
                 optional = mods.get("optional", [])
                 if extra and "any" not in optional and not extra <= set(optional):
                     continue
                 if applies(m, bundle, built_in):
-                    return output(m, extra)
-    return "raw " + "+".join([*sorted(side_free(h) for h in held), key])
+                    return m, extra
+    return None, held
+
+
+def fire(rules: list, key: str, held: set, bundle: str, built_in: bool) -> str:
+    """Return what Karabiner sends for the chord.
+
+    Rules match the physical keys. A held modifier that a rule remaps (the built-in Cmd/Option
+    swap in remote desktops) goes out as its remapped key.
+    """
+
+    def sent_as(mod: str) -> str:
+        m, _ = match(rules, mod, set(), bundle, built_in)
+        to = (m or {}).get("to", [{}])[0].get("key_code", mod)
+        return to if to in set().union(*GROUP.values()) else mod
+
+    m, extra = match(rules, key, held, bundle, built_in)
+    extra = {sent_as(x) for x in extra}
+    if m:
+        return output(m, extra)
+    return "raw " + "+".join([*sorted(side_free(h) for h in extra), key])
 
 
 def when_holds(clause: str, ctx: dict) -> bool:

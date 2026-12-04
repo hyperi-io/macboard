@@ -1,9 +1,9 @@
-qwerty	VSCode-editor	Ctrl+c	command+c	app default
-qwerty	VSCode-editor	Ctrl+v	command+v	app default
-qwerty	VSCode-editor	Ctrl+x	command+x	app default
-qwerty	VSCode-editor	Ctrl+z	command+z	app default
+qwerty	VSCode-editor	Ctrl+c	raw control+c	editor.action.clipboardCopyAction
+qwerty	VSCode-editor	Ctrl+v	raw control+v	editor.action.clipboardPasteAction
+qwerty	VSCode-editor	Ctrl+x	raw control+x	editor.action.clipboardCutAction
+qwerty	VSCode-editor	Ctrl+z	raw control+z	undo
 qwerty	VSCode-editor	Ctrl+y	raw control+y	redo
-qwerty	VSCode-editor	Ctrl+a	command+a	app default
+qwerty	VSCode-editor	Ctrl+a	raw control+a	editor.action.selectAll
 qwerty	VSCode-editor	Ctrl+s	raw control+s	workbench.action.files.save
 qwerty	VSCode-editor	Ctrl+f	raw control+f	actions.find
 qwerty	VSCode-editor	Ctrl+w	raw control+w	workbench.action.closeActiveEditor
@@ -14,7 +14,7 @@ qwerty	VSCode-editor	Ctrl+l	raw control+l	app default
 qwerty	VSCode-editor	Ctrl+p	raw control+p	workbench.action.quickOpen
 qwerty	VSCode-editor	Ctrl+Shift+c	command+c	app default
 qwerty	VSCode-editor	Ctrl+Shift+v	control+shift+v	editor.action.clipboardPasteAction
-qwerty	VSCode-editor	Ctrl+Shift+z	command+shift+z	app default
+qwerty	VSCode-editor	Ctrl+Shift+z	raw control+shift+z	redo
 qwerty	VSCode-editor	Ctrl+Shift+t	raw control+shift+t	workbench.action.reopenClosedEditor
 qwerty	VSCode-editor	Ctrl+Shift+p	raw control+shift+p	workbench.action.showCommands
 qwerty	VSCode-editor	Ctrl+Shift+f	raw control+shift+f	workbench.action.findInFiles
@@ -37,6 +37,10 @@ qwerty	VSCode-editor	Ctrl+spacebar	raw control+spacebar	app default
 qwerty	VSCode-editor	Alt+tab	raw option+tab	app default
 qwerty	VSCode-editor	Win+tab	raw command+tab	app default
 qwerty	VSCode-editor	Alt+f4	raw option+f4	app default
+qwerty	VSCode-editor	Win+f4	raw command+f4	app default
+qwerty	VSCode-editor	Win+left_arrow	raw command+left_arrow	app default
+qwerty	VSCode-editor	Alt+l	raw option+l	app default
+qwerty	VSCode-editor	left_option	raw left_option	app default
 qwerty	VSCode-editor	f1	raw f1	app default
 qwerty	VSCode-editor	f5	raw f5	app default
 qwerty	VSCode-editor	f11	raw f11	app default
@@ -58,12 +62,12 @@ qwerty	VSCode-editor	Ctrl+RightAlt+left_arrow	option+left_arrow	app default
 qwerty	VSCode-editor	RightAlt+down_arrow	raw option+down_arrow	app default
 qwerty	VSCode-editor	RightAlt+delete_or_backspace	delete_forward	app default
 qwerty	VSCode-editor	RightAlt+f8	play_or_pause	app default
-qwerty	VSCode-markdown	Ctrl+c	command+c	app default
-qwerty	VSCode-markdown	Ctrl+v	command+v	app default
-qwerty	VSCode-markdown	Ctrl+x	command+x	app default
-qwerty	VSCode-markdown	Ctrl+z	command+z	app default
+qwerty	VSCode-markdown	Ctrl+c	raw control+c	editor.action.clipboardCopyAction
+qwerty	VSCode-markdown	Ctrl+v	raw control+v	editor.action.clipboardPasteAction
+qwerty	VSCode-markdown	Ctrl+x	raw control+x	editor.action.clipboardCutAction
+qwerty	VSCode-markdown	Ctrl+z	raw control+z	undo
 qwerty	VSCode-markdown	Ctrl+y	raw control+y	redo
-qwerty	VSCode-markdown	Ctrl+a	command+a	app default
+qwerty	VSCode-markdown	Ctrl+a	raw control+a	editor.action.selectAll
 qwerty	VSCode-markdown	Ctrl+s	raw control+s	workbench.action.files.save
 qwerty	VSCode-markdown	Ctrl+f	raw control+f	actions.find
 qwerty	VSCode-markdown	Ctrl+w	raw control+w	workbench.action.closeActiveEditor
@@ -74,7 +78,7 @@ qwerty	VSCode-markdown	Ctrl+l	raw control+l	app default
 qwerty	VSCode-markdown	Ctrl+p	raw control+p	workbench.action.quickOpen
 qwerty	VSCode-markdown	Ctrl+Shift+c	command+c	app default
 qwerty	VSCode-markdown	Ctrl+Shift+v	control+shift+v	markdown.showPreview
-qwerty	VSCode-markdown	Ctrl+Shift+z	command+shift+z	app default
+qwerty	VSCode-markdown	Ctrl+Shift+z	raw control+shift+z	redo
 qwerty	VSCode-markdown	Ctrl+Shift+t	raw control+shift+t	workbench.action.reopenClosedEditor
 qwerty	VSCode-markdown	Ctrl+Shift+p	raw control+shift+p	workbench.action.showCommands
 qwerty	VSCode-markdown	Ctrl+Shift+f	raw control+shift+f	workbench.action.findInFiles
@@ -97,6 +101,10 @@ qwerty	VSCode-markdown	Ctrl+spacebar	raw control+spacebar	app default
 qwerty	VSCode-markdown	Alt+tab	raw option+tab	app default
 qwerty	VSCode-markdown	Win+tab	raw command+tab	app default
 qwerty	VSCode-markdown	Alt+f4	raw option+f4	app default
+qwerty	VSCode-markdown	Win+f4	raw command+f4	app default
+qwerty	VSCode-markdown	Win+left_arrow	raw command+left_arrow	app default
+qwerty	VSCode-markdown	Alt+l	raw option+l	app default
+qwerty	VSCode-markdown	left_option	raw left_option	app default
 qwerty	VSCode-markdown	f1	raw f1	app default
 qwerty	VSCode-markdown	f5	raw f5	app default
 qwerty	VSCode-markdown	f11	raw f11	app default
@@ -118,12 +126,12 @@ qwerty	VSCode-markdown	Ctrl+RightAlt+left_arrow	option+left_arrow	app default
 qwerty	VSCode-markdown	RightAlt+down_arrow	raw option+down_arrow	app default
 qwerty	VSCode-markdown	RightAlt+delete_or_backspace	delete_forward	app default
 qwerty	VSCode-markdown	RightAlt+f8	play_or_pause	app default
-qwerty	VSCode-terminal	Ctrl+c	command+c	app default
-qwerty	VSCode-terminal	Ctrl+v	command+v	app default
-qwerty	VSCode-terminal	Ctrl+x	command+x	app default
-qwerty	VSCode-terminal	Ctrl+z	command+z	app default
+qwerty	VSCode-terminal	Ctrl+c	raw control+c	app default
+qwerty	VSCode-terminal	Ctrl+v	raw control+v	workbench.action.terminal.paste
+qwerty	VSCode-terminal	Ctrl+x	raw control+x	app default
+qwerty	VSCode-terminal	Ctrl+z	raw control+z	app default
 qwerty	VSCode-terminal	Ctrl+y	raw control+y	app default
-qwerty	VSCode-terminal	Ctrl+a	command+a	app default
+qwerty	VSCode-terminal	Ctrl+a	raw control+a	app default
 qwerty	VSCode-terminal	Ctrl+s	raw control+s	app default
 qwerty	VSCode-terminal	Ctrl+f	raw control+f	app default
 qwerty	VSCode-terminal	Ctrl+w	raw control+w	app default
@@ -134,7 +142,7 @@ qwerty	VSCode-terminal	Ctrl+l	raw control+l	app default
 qwerty	VSCode-terminal	Ctrl+p	raw control+p	app default
 qwerty	VSCode-terminal	Ctrl+Shift+c	command+c	app default
 qwerty	VSCode-terminal	Ctrl+Shift+v	control+shift+v	workbench.action.terminal.paste
-qwerty	VSCode-terminal	Ctrl+Shift+z	command+shift+z	app default
+qwerty	VSCode-terminal	Ctrl+Shift+z	raw control+shift+z	app default
 qwerty	VSCode-terminal	Ctrl+Shift+t	raw control+shift+t	app default
 qwerty	VSCode-terminal	Ctrl+Shift+p	raw control+shift+p	app default
 qwerty	VSCode-terminal	Ctrl+Shift+f	raw control+shift+f	app default
@@ -157,6 +165,10 @@ qwerty	VSCode-terminal	Ctrl+spacebar	raw control+spacebar	app default
 qwerty	VSCode-terminal	Alt+tab	raw option+tab	app default
 qwerty	VSCode-terminal	Win+tab	raw command+tab	app default
 qwerty	VSCode-terminal	Alt+f4	raw option+f4	app default
+qwerty	VSCode-terminal	Win+f4	raw command+f4	app default
+qwerty	VSCode-terminal	Win+left_arrow	raw command+left_arrow	app default
+qwerty	VSCode-terminal	Alt+l	raw option+l	app default
+qwerty	VSCode-terminal	left_option	raw left_option	app default
 qwerty	VSCode-terminal	f1	raw f1	app default
 qwerty	VSCode-terminal	f5	raw f5	app default
 qwerty	VSCode-terminal	f11	raw f11	app default
@@ -178,6 +190,70 @@ qwerty	VSCode-terminal	Ctrl+RightAlt+left_arrow	option+left_arrow	app default
 qwerty	VSCode-terminal	RightAlt+down_arrow	raw option+down_arrow	app default
 qwerty	VSCode-terminal	RightAlt+delete_or_backspace	delete_forward	app default
 qwerty	VSCode-terminal	RightAlt+f8	play_or_pause	app default
+qwerty	VSCode-panel	Ctrl+c	raw control+c	editor.action.clipboardCopyAction
+qwerty	VSCode-panel	Ctrl+v	raw control+v	editor.action.clipboardPasteAction
+qwerty	VSCode-panel	Ctrl+x	raw control+x	editor.action.clipboardCutAction
+qwerty	VSCode-panel	Ctrl+z	raw control+z	undo
+qwerty	VSCode-panel	Ctrl+y	raw control+y	redo
+qwerty	VSCode-panel	Ctrl+a	raw control+a	editor.action.selectAll
+qwerty	VSCode-panel	Ctrl+s	raw control+s	workbench.action.files.save
+qwerty	VSCode-panel	Ctrl+f	raw control+f	actions.find
+qwerty	VSCode-panel	Ctrl+w	raw control+w	workbench.action.closeActiveEditor
+qwerty	VSCode-panel	Ctrl+t	raw control+t	workbench.action.showAllSymbols
+qwerty	VSCode-panel	Ctrl+n	raw control+n	workbench.action.files.newUntitledFile
+qwerty	VSCode-panel	Ctrl+r	raw control+r	app default
+qwerty	VSCode-panel	Ctrl+l	raw control+l	app default
+qwerty	VSCode-panel	Ctrl+p	raw control+p	workbench.action.quickOpen
+qwerty	VSCode-panel	Ctrl+Shift+c	command+c	app default
+qwerty	VSCode-panel	Ctrl+Shift+v	control+shift+v	editor.action.clipboardPasteAction
+qwerty	VSCode-panel	Ctrl+Shift+z	raw control+shift+z	redo
+qwerty	VSCode-panel	Ctrl+Shift+t	raw control+shift+t	workbench.action.reopenClosedEditor
+qwerty	VSCode-panel	Ctrl+Shift+p	raw control+shift+p	workbench.action.showCommands
+qwerty	VSCode-panel	Ctrl+Shift+f	raw control+shift+f	workbench.action.findInFiles
+qwerty	VSCode-panel	Ctrl+insert	command+c	app default
+qwerty	VSCode-panel	Shift+insert	command+v	app default
+qwerty	VSCode-panel	delete_forward	raw delete_forward	app default
+qwerty	VSCode-panel	Shift+delete_forward	raw shift+delete_forward	app default
+qwerty	VSCode-panel	Ctrl+delete_forward	option+delete_forward	app default
+qwerty	VSCode-panel	home	command+left_arrow	app default
+qwerty	VSCode-panel	Shift+home	command+shift+left_arrow	app default
+qwerty	VSCode-panel	Ctrl+home	command+up_arrow	app default
+qwerty	VSCode-panel	Ctrl+Shift+end	command+shift+down_arrow	app default
+qwerty	VSCode-panel	Ctrl+left_arrow	option+left_arrow	app default
+qwerty	VSCode-panel	Ctrl+Shift+left_arrow	option+shift+left_arrow	app default
+qwerty	VSCode-panel	Ctrl+up_arrow	raw control+up_arrow	app default
+qwerty	VSCode-panel	Ctrl+delete_or_backspace	option+delete_or_backspace	app default
+qwerty	VSCode-panel	Ctrl+return_or_enter	raw control+return_or_enter	app default
+qwerty	VSCode-panel	Ctrl+slash	raw control+slash	app default
+qwerty	VSCode-panel	Ctrl+spacebar	raw control+spacebar	app default
+qwerty	VSCode-panel	Alt+tab	raw option+tab	app default
+qwerty	VSCode-panel	Win+tab	raw command+tab	app default
+qwerty	VSCode-panel	Alt+f4	raw option+f4	app default
+qwerty	VSCode-panel	Win+f4	raw command+f4	app default
+qwerty	VSCode-panel	Win+left_arrow	raw command+left_arrow	app default
+qwerty	VSCode-panel	Alt+l	raw option+l	app default
+qwerty	VSCode-panel	left_option	raw left_option	app default
+qwerty	VSCode-panel	f1	raw f1	app default
+qwerty	VSCode-panel	f5	raw f5	app default
+qwerty	VSCode-panel	f11	raw f11	app default
+qwerty	VSCode-panel	print_screen	command+shift+2	app default
+qwerty	VSCode-panel	Shift+Win+3	command+shift+1	app default
+qwerty	VSCode-panel	Shift+Win+4	command+shift+2	app default
+qwerty	VSCode-panel	Shift+Win+5	command+shift+2	app default
+qwerty	VSCode-panel	left_command	left_command alone=spotlight	app default
+qwerty	VSCode-panel	Win+l	command+control+q	app default
+qwerty	VSCode-panel	Alt+Ctrl+l	command+control+q	app default
+qwerty	VSCode-panel	Win+q	raw command+q	app default
+qwerty	VSCode-panel	Win+spacebar	raw command+spacebar	app default
+qwerty	VSCode-panel	Win+c	raw command+c	app default
+qwerty	VSCode-panel	Win+v	raw command+v	app default
+qwerty	VSCode-panel	Alt+left_arrow	raw option+left_arrow	app default
+qwerty	VSCode-panel	RightAlt+left_arrow	raw option+left_arrow	app default
+qwerty	VSCode-panel	RightAlt+Shift+left_arrow	raw option+shift+left_arrow	app default
+qwerty	VSCode-panel	Ctrl+RightAlt+left_arrow	option+left_arrow	app default
+qwerty	VSCode-panel	RightAlt+down_arrow	raw option+down_arrow	app default
+qwerty	VSCode-panel	RightAlt+delete_or_backspace	delete_forward	app default
+qwerty	VSCode-panel	RightAlt+f8	play_or_pause	app default
 qwerty	Ghostty	Ctrl+c	raw control+c
 qwerty	Ghostty	Ctrl+v	raw control+v
 qwerty	Ghostty	Ctrl+x	raw control+x
@@ -217,6 +293,10 @@ qwerty	Ghostty	Ctrl+spacebar	raw control+spacebar
 qwerty	Ghostty	Alt+tab	raw option+tab
 qwerty	Ghostty	Win+tab	raw command+tab
 qwerty	Ghostty	Alt+f4	command+q
+qwerty	Ghostty	Win+f4	raw command+f4
+qwerty	Ghostty	Win+left_arrow	raw command+left_arrow
+qwerty	Ghostty	Alt+l	raw option+l
+qwerty	Ghostty	left_option	raw left_option
 qwerty	Ghostty	f1	raw f1
 qwerty	Ghostty	f5	raw f5
 qwerty	Ghostty	f11	raw f11
@@ -277,6 +357,10 @@ qwerty	Brave	Ctrl+spacebar	command+spacebar
 qwerty	Brave	Alt+tab	raw option+tab
 qwerty	Brave	Win+tab	raw command+tab
 qwerty	Brave	Alt+f4	command+q
+qwerty	Brave	Win+f4	raw command+f4
+qwerty	Brave	Win+left_arrow	raw command+left_arrow
+qwerty	Brave	Alt+l	raw option+l
+qwerty	Brave	left_option	raw left_option
 qwerty	Brave	f1	command+shift+slash
 qwerty	Brave	f5	raw f5
 qwerty	Brave	f11	raw f11
@@ -337,6 +421,10 @@ qwerty	Slack	Ctrl+spacebar	command+spacebar
 qwerty	Slack	Alt+tab	raw option+tab
 qwerty	Slack	Win+tab	raw command+tab
 qwerty	Slack	Alt+f4	command+q
+qwerty	Slack	Win+f4	raw command+f4
+qwerty	Slack	Win+left_arrow	raw command+left_arrow
+qwerty	Slack	Alt+l	raw option+l
+qwerty	Slack	left_option	raw left_option
 qwerty	Slack	f1	command+shift+slash
 qwerty	Slack	f5	raw f5
 qwerty	Slack	f11	raw f11
@@ -397,6 +485,10 @@ qwerty	Finder	Ctrl+spacebar	command+spacebar
 qwerty	Finder	Alt+tab	raw option+tab
 qwerty	Finder	Win+tab	raw command+tab
 qwerty	Finder	Alt+f4	command+q
+qwerty	Finder	Win+f4	raw command+f4
+qwerty	Finder	Win+left_arrow	raw command+left_arrow
+qwerty	Finder	Alt+l	raw option+l
+qwerty	Finder	left_option	raw left_option
 qwerty	Finder	f1	command+shift+slash
 qwerty	Finder	f5	raw f5
 qwerty	Finder	f11	raw f11
@@ -457,6 +549,10 @@ qwerty	Thincast	Ctrl+spacebar	raw control+spacebar
 qwerty	Thincast	Alt+tab	raw option+tab
 qwerty	Thincast	Win+tab	raw command+tab
 qwerty	Thincast	Alt+f4	raw option+f4
+qwerty	Thincast	Win+f4	raw command+f4
+qwerty	Thincast	Win+left_arrow	raw command+left_arrow
+qwerty	Thincast	Alt+l	raw option+l
+qwerty	Thincast	left_option	raw left_option
 qwerty	Thincast	f1	raw f1
 qwerty	Thincast	f5	raw f5
 qwerty	Thincast	f11	raw f11
@@ -464,7 +560,7 @@ qwerty	Thincast	print_screen	raw print_screen
 qwerty	Thincast	Shift+Win+3	raw command+shift+3
 qwerty	Thincast	Shift+Win+4	raw command+shift+4
 qwerty	Thincast	Shift+Win+5	raw command+shift+5
-qwerty	Thincast	left_command	left_command alone=spotlight
+qwerty	Thincast	left_command	raw left_command
 qwerty	Thincast	Win+l	command+control+q
 qwerty	Thincast	Alt+Ctrl+l	command+control+q
 qwerty	Thincast	Win+q	raw command+q
@@ -478,12 +574,12 @@ qwerty	Thincast	Ctrl+RightAlt+left_arrow	raw control+option+left_arrow
 qwerty	Thincast	RightAlt+down_arrow	raw option+down_arrow
 qwerty	Thincast	RightAlt+delete_or_backspace	delete_forward
 qwerty	Thincast	RightAlt+f8	play_or_pause
-builtin	VSCode-editor	Ctrl+c	command+c	app default
-builtin	VSCode-editor	Ctrl+v	command+v	app default
-builtin	VSCode-editor	Ctrl+x	command+x	app default
-builtin	VSCode-editor	Ctrl+z	command+z	app default
+builtin	VSCode-editor	Ctrl+c	raw control+c	editor.action.clipboardCopyAction
+builtin	VSCode-editor	Ctrl+v	raw control+v	editor.action.clipboardPasteAction
+builtin	VSCode-editor	Ctrl+x	raw control+x	editor.action.clipboardCutAction
+builtin	VSCode-editor	Ctrl+z	raw control+z	undo
 builtin	VSCode-editor	Ctrl+y	raw control+y	redo
-builtin	VSCode-editor	Ctrl+a	command+a	app default
+builtin	VSCode-editor	Ctrl+a	raw control+a	editor.action.selectAll
 builtin	VSCode-editor	Ctrl+s	raw control+s	workbench.action.files.save
 builtin	VSCode-editor	Ctrl+f	raw control+f	actions.find
 builtin	VSCode-editor	Ctrl+w	raw control+w	workbench.action.closeActiveEditor
@@ -494,7 +590,7 @@ builtin	VSCode-editor	Ctrl+l	raw control+l	app default
 builtin	VSCode-editor	Ctrl+p	raw control+p	workbench.action.quickOpen
 builtin	VSCode-editor	Ctrl+Shift+c	command+c	app default
 builtin	VSCode-editor	Ctrl+Shift+v	control+shift+v	editor.action.clipboardPasteAction
-builtin	VSCode-editor	Ctrl+Shift+z	command+shift+z	app default
+builtin	VSCode-editor	Ctrl+Shift+z	raw control+shift+z	redo
 builtin	VSCode-editor	Ctrl+Shift+t	raw control+shift+t	workbench.action.reopenClosedEditor
 builtin	VSCode-editor	Ctrl+Shift+p	raw control+shift+p	workbench.action.showCommands
 builtin	VSCode-editor	Ctrl+Shift+f	raw control+shift+f	workbench.action.findInFiles
@@ -508,6 +604,10 @@ builtin	VSCode-editor	Ctrl+spacebar	raw control+spacebar	app default
 builtin	VSCode-editor	Alt+tab	raw option+tab	app default
 builtin	VSCode-editor	Win+tab	option+tab	app default
 builtin	VSCode-editor	Alt+f4	raw option+f4	app default
+builtin	VSCode-editor	Win+f4	raw command+f4	app default
+builtin	VSCode-editor	Win+left_arrow	raw command+left_arrow	app default
+builtin	VSCode-editor	Alt+l	raw option+l	app default
+builtin	VSCode-editor	left_option	raw left_option	app default
 builtin	VSCode-editor	f1	raw f1	app default
 builtin	VSCode-editor	f5	raw f5	app default
 builtin	VSCode-editor	f11	raw f11	app default
@@ -528,12 +628,12 @@ builtin	VSCode-editor	Ctrl+RightAlt+left_arrow	command+up_arrow	app default
 builtin	VSCode-editor	RightAlt+down_arrow	page_down	app default
 builtin	VSCode-editor	RightAlt+delete_or_backspace	delete_forward	app default
 builtin	VSCode-editor	RightAlt+f8	play_or_pause	app default
-builtin	VSCode-markdown	Ctrl+c	command+c	app default
-builtin	VSCode-markdown	Ctrl+v	command+v	app default
-builtin	VSCode-markdown	Ctrl+x	command+x	app default
-builtin	VSCode-markdown	Ctrl+z	command+z	app default
+builtin	VSCode-markdown	Ctrl+c	raw control+c	editor.action.clipboardCopyAction
+builtin	VSCode-markdown	Ctrl+v	raw control+v	editor.action.clipboardPasteAction
+builtin	VSCode-markdown	Ctrl+x	raw control+x	editor.action.clipboardCutAction
+builtin	VSCode-markdown	Ctrl+z	raw control+z	undo
 builtin	VSCode-markdown	Ctrl+y	raw control+y	redo
-builtin	VSCode-markdown	Ctrl+a	command+a	app default
+builtin	VSCode-markdown	Ctrl+a	raw control+a	editor.action.selectAll
 builtin	VSCode-markdown	Ctrl+s	raw control+s	workbench.action.files.save
 builtin	VSCode-markdown	Ctrl+f	raw control+f	actions.find
 builtin	VSCode-markdown	Ctrl+w	raw control+w	workbench.action.closeActiveEditor
@@ -544,7 +644,7 @@ builtin	VSCode-markdown	Ctrl+l	raw control+l	app default
 builtin	VSCode-markdown	Ctrl+p	raw control+p	workbench.action.quickOpen
 builtin	VSCode-markdown	Ctrl+Shift+c	command+c	app default
 builtin	VSCode-markdown	Ctrl+Shift+v	control+shift+v	markdown.showPreview
-builtin	VSCode-markdown	Ctrl+Shift+z	command+shift+z	app default
+builtin	VSCode-markdown	Ctrl+Shift+z	raw control+shift+z	redo
 builtin	VSCode-markdown	Ctrl+Shift+t	raw control+shift+t	workbench.action.reopenClosedEditor
 builtin	VSCode-markdown	Ctrl+Shift+p	raw control+shift+p	workbench.action.showCommands
 builtin	VSCode-markdown	Ctrl+Shift+f	raw control+shift+f	workbench.action.findInFiles
@@ -558,6 +658,10 @@ builtin	VSCode-markdown	Ctrl+spacebar	raw control+spacebar	app default
 builtin	VSCode-markdown	Alt+tab	raw option+tab	app default
 builtin	VSCode-markdown	Win+tab	option+tab	app default
 builtin	VSCode-markdown	Alt+f4	raw option+f4	app default
+builtin	VSCode-markdown	Win+f4	raw command+f4	app default
+builtin	VSCode-markdown	Win+left_arrow	raw command+left_arrow	app default
+builtin	VSCode-markdown	Alt+l	raw option+l	app default
+builtin	VSCode-markdown	left_option	raw left_option	app default
 builtin	VSCode-markdown	f1	raw f1	app default
 builtin	VSCode-markdown	f5	raw f5	app default
 builtin	VSCode-markdown	f11	raw f11	app default
@@ -578,12 +682,12 @@ builtin	VSCode-markdown	Ctrl+RightAlt+left_arrow	command+up_arrow	app default
 builtin	VSCode-markdown	RightAlt+down_arrow	page_down	app default
 builtin	VSCode-markdown	RightAlt+delete_or_backspace	delete_forward	app default
 builtin	VSCode-markdown	RightAlt+f8	play_or_pause	app default
-builtin	VSCode-terminal	Ctrl+c	command+c	app default
-builtin	VSCode-terminal	Ctrl+v	command+v	app default
-builtin	VSCode-terminal	Ctrl+x	command+x	app default
-builtin	VSCode-terminal	Ctrl+z	command+z	app default
+builtin	VSCode-terminal	Ctrl+c	raw control+c	app default
+builtin	VSCode-terminal	Ctrl+v	raw control+v	workbench.action.terminal.paste
+builtin	VSCode-terminal	Ctrl+x	raw control+x	app default
+builtin	VSCode-terminal	Ctrl+z	raw control+z	app default
 builtin	VSCode-terminal	Ctrl+y	raw control+y	app default
-builtin	VSCode-terminal	Ctrl+a	command+a	app default
+builtin	VSCode-terminal	Ctrl+a	raw control+a	app default
 builtin	VSCode-terminal	Ctrl+s	raw control+s	app default
 builtin	VSCode-terminal	Ctrl+f	raw control+f	app default
 builtin	VSCode-terminal	Ctrl+w	raw control+w	app default
@@ -594,7 +698,7 @@ builtin	VSCode-terminal	Ctrl+l	raw control+l	app default
 builtin	VSCode-terminal	Ctrl+p	raw control+p	app default
 builtin	VSCode-terminal	Ctrl+Shift+c	command+c	app default
 builtin	VSCode-terminal	Ctrl+Shift+v	control+shift+v	workbench.action.terminal.paste
-builtin	VSCode-terminal	Ctrl+Shift+z	command+shift+z	app default
+builtin	VSCode-terminal	Ctrl+Shift+z	raw control+shift+z	app default
 builtin	VSCode-terminal	Ctrl+Shift+t	raw control+shift+t	app default
 builtin	VSCode-terminal	Ctrl+Shift+p	raw control+shift+p	app default
 builtin	VSCode-terminal	Ctrl+Shift+f	raw control+shift+f	app default
@@ -608,6 +712,10 @@ builtin	VSCode-terminal	Ctrl+spacebar	raw control+spacebar	app default
 builtin	VSCode-terminal	Alt+tab	raw option+tab	app default
 builtin	VSCode-terminal	Win+tab	option+tab	app default
 builtin	VSCode-terminal	Alt+f4	raw option+f4	app default
+builtin	VSCode-terminal	Win+f4	raw command+f4	app default
+builtin	VSCode-terminal	Win+left_arrow	raw command+left_arrow	app default
+builtin	VSCode-terminal	Alt+l	raw option+l	app default
+builtin	VSCode-terminal	left_option	raw left_option	app default
 builtin	VSCode-terminal	f1	raw f1	app default
 builtin	VSCode-terminal	f5	raw f5	app default
 builtin	VSCode-terminal	f11	raw f11	app default
@@ -628,6 +736,60 @@ builtin	VSCode-terminal	Ctrl+RightAlt+left_arrow	command+up_arrow	app default
 builtin	VSCode-terminal	RightAlt+down_arrow	page_down	app default
 builtin	VSCode-terminal	RightAlt+delete_or_backspace	delete_forward	app default
 builtin	VSCode-terminal	RightAlt+f8	play_or_pause	app default
+builtin	VSCode-panel	Ctrl+c	raw control+c	editor.action.clipboardCopyAction
+builtin	VSCode-panel	Ctrl+v	raw control+v	editor.action.clipboardPasteAction
+builtin	VSCode-panel	Ctrl+x	raw control+x	editor.action.clipboardCutAction
+builtin	VSCode-panel	Ctrl+z	raw control+z	undo
+builtin	VSCode-panel	Ctrl+y	raw control+y	redo
+builtin	VSCode-panel	Ctrl+a	raw control+a	editor.action.selectAll
+builtin	VSCode-panel	Ctrl+s	raw control+s	workbench.action.files.save
+builtin	VSCode-panel	Ctrl+f	raw control+f	actions.find
+builtin	VSCode-panel	Ctrl+w	raw control+w	workbench.action.closeActiveEditor
+builtin	VSCode-panel	Ctrl+t	raw control+t	workbench.action.showAllSymbols
+builtin	VSCode-panel	Ctrl+n	raw control+n	workbench.action.files.newUntitledFile
+builtin	VSCode-panel	Ctrl+r	raw control+r	app default
+builtin	VSCode-panel	Ctrl+l	raw control+l	app default
+builtin	VSCode-panel	Ctrl+p	raw control+p	workbench.action.quickOpen
+builtin	VSCode-panel	Ctrl+Shift+c	command+c	app default
+builtin	VSCode-panel	Ctrl+Shift+v	control+shift+v	editor.action.clipboardPasteAction
+builtin	VSCode-panel	Ctrl+Shift+z	raw control+shift+z	redo
+builtin	VSCode-panel	Ctrl+Shift+t	raw control+shift+t	workbench.action.reopenClosedEditor
+builtin	VSCode-panel	Ctrl+Shift+p	raw control+shift+p	workbench.action.showCommands
+builtin	VSCode-panel	Ctrl+Shift+f	raw control+shift+f	workbench.action.findInFiles
+builtin	VSCode-panel	Ctrl+left_arrow	option+left_arrow	app default
+builtin	VSCode-panel	Ctrl+Shift+left_arrow	option+shift+left_arrow	app default
+builtin	VSCode-panel	Ctrl+up_arrow	raw control+up_arrow	app default
+builtin	VSCode-panel	Ctrl+delete_or_backspace	option+delete_or_backspace	app default
+builtin	VSCode-panel	Ctrl+return_or_enter	raw control+return_or_enter	app default
+builtin	VSCode-panel	Ctrl+slash	raw control+slash	app default
+builtin	VSCode-panel	Ctrl+spacebar	raw control+spacebar	app default
+builtin	VSCode-panel	Alt+tab	raw option+tab	app default
+builtin	VSCode-panel	Win+tab	option+tab	app default
+builtin	VSCode-panel	Alt+f4	raw option+f4	app default
+builtin	VSCode-panel	Win+f4	raw command+f4	app default
+builtin	VSCode-panel	Win+left_arrow	raw command+left_arrow	app default
+builtin	VSCode-panel	Alt+l	raw option+l	app default
+builtin	VSCode-panel	left_option	raw left_option	app default
+builtin	VSCode-panel	f1	raw f1	app default
+builtin	VSCode-panel	f5	raw f5	app default
+builtin	VSCode-panel	f11	raw f11	app default
+builtin	VSCode-panel	Shift+Win+3	command+shift+1	app default
+builtin	VSCode-panel	Shift+Win+4	command+shift+2	app default
+builtin	VSCode-panel	Shift+Win+5	command+shift+2	app default
+builtin	VSCode-panel	left_command	left_command alone=spotlight	app default
+builtin	VSCode-panel	Win+l	command+control+q	app default
+builtin	VSCode-panel	Alt+Ctrl+l	command+control+q	app default
+builtin	VSCode-panel	Win+q	raw command+q	app default
+builtin	VSCode-panel	Win+spacebar	raw command+spacebar	app default
+builtin	VSCode-panel	Win+c	raw command+c	app default
+builtin	VSCode-panel	Win+v	raw command+v	app default
+builtin	VSCode-panel	Alt+left_arrow	raw option+left_arrow	app default
+builtin	VSCode-panel	RightAlt+left_arrow	command+left_arrow	app default
+builtin	VSCode-panel	RightAlt+Shift+left_arrow	command+shift+left_arrow	app default
+builtin	VSCode-panel	Ctrl+RightAlt+left_arrow	command+up_arrow	app default
+builtin	VSCode-panel	RightAlt+down_arrow	page_down	app default
+builtin	VSCode-panel	RightAlt+delete_or_backspace	delete_forward	app default
+builtin	VSCode-panel	RightAlt+f8	play_or_pause	app default
 builtin	Ghostty	Ctrl+c	raw control+c
 builtin	Ghostty	Ctrl+v	raw control+v
 builtin	Ghostty	Ctrl+x	raw control+x
@@ -658,6 +820,10 @@ builtin	Ghostty	Ctrl+spacebar	raw control+spacebar
 builtin	Ghostty	Alt+tab	raw option+tab
 builtin	Ghostty	Win+tab	option+tab
 builtin	Ghostty	Alt+f4	command+q
+builtin	Ghostty	Win+f4	raw command+f4
+builtin	Ghostty	Win+left_arrow	raw command+left_arrow
+builtin	Ghostty	Alt+l	raw option+l
+builtin	Ghostty	left_option	raw left_option
 builtin	Ghostty	f1	raw f1
 builtin	Ghostty	f5	raw f5
 builtin	Ghostty	f11	raw f11
@@ -708,6 +874,10 @@ builtin	Brave	Ctrl+spacebar	command+spacebar
 builtin	Brave	Alt+tab	raw option+tab
 builtin	Brave	Win+tab	option+tab
 builtin	Brave	Alt+f4	command+q
+builtin	Brave	Win+f4	raw command+f4
+builtin	Brave	Win+left_arrow	raw command+left_arrow
+builtin	Brave	Alt+l	raw option+l
+builtin	Brave	left_option	raw left_option
 builtin	Brave	f1	command+shift+slash
 builtin	Brave	f5	raw f5
 builtin	Brave	f11	raw f11
@@ -758,6 +928,10 @@ builtin	Slack	Ctrl+spacebar	command+spacebar
 builtin	Slack	Alt+tab	raw option+tab
 builtin	Slack	Win+tab	option+tab
 builtin	Slack	Alt+f4	command+q
+builtin	Slack	Win+f4	raw command+f4
+builtin	Slack	Win+left_arrow	raw command+left_arrow
+builtin	Slack	Alt+l	raw option+l
+builtin	Slack	left_option	raw left_option
 builtin	Slack	f1	command+shift+slash
 builtin	Slack	f5	raw f5
 builtin	Slack	f11	raw f11
@@ -808,6 +982,10 @@ builtin	Finder	Ctrl+spacebar	command+spacebar
 builtin	Finder	Alt+tab	raw option+tab
 builtin	Finder	Win+tab	option+tab
 builtin	Finder	Alt+f4	command+q
+builtin	Finder	Win+f4	raw command+f4
+builtin	Finder	Win+left_arrow	raw command+left_arrow
+builtin	Finder	Alt+l	raw option+l
+builtin	Finder	left_option	raw left_option
 builtin	Finder	f1	command+shift+slash
 builtin	Finder	f5	raw f5
 builtin	Finder	f11	raw f11
@@ -855,23 +1033,27 @@ builtin	Thincast	Ctrl+delete_or_backspace	raw control+delete_or_backspace
 builtin	Thincast	Ctrl+return_or_enter	raw control+return_or_enter
 builtin	Thincast	Ctrl+slash	raw control+slash
 builtin	Thincast	Ctrl+spacebar	raw control+spacebar
-builtin	Thincast	Alt+tab	raw option+tab
+builtin	Thincast	Alt+tab	raw command+tab
 builtin	Thincast	Win+tab	option+tab
-builtin	Thincast	Alt+f4	raw option+f4
+builtin	Thincast	Alt+f4	raw command+f4
+builtin	Thincast	Win+f4	raw option+f4
+builtin	Thincast	Win+left_arrow	raw option+left_arrow
+builtin	Thincast	Alt+l	command+control+q
+builtin	Thincast	left_option	left_command
 builtin	Thincast	f1	raw f1
 builtin	Thincast	f5	raw f5
 builtin	Thincast	f11	raw f11
 builtin	Thincast	Shift+Win+3	f13
 builtin	Thincast	Shift+Win+4	f13
 builtin	Thincast	Shift+Win+5	f13
-builtin	Thincast	left_command	left_command alone=spotlight
-builtin	Thincast	Win+l	command+control+q
+builtin	Thincast	left_command	left_option
+builtin	Thincast	Win+l	option+l
 builtin	Thincast	Alt+Ctrl+l	command+control+q
-builtin	Thincast	Win+q	raw command+q
-builtin	Thincast	Win+spacebar	raw command+spacebar
-builtin	Thincast	Win+c	raw command+c
-builtin	Thincast	Win+v	raw command+v
-builtin	Thincast	Alt+left_arrow	raw option+left_arrow
+builtin	Thincast	Win+q	raw option+q
+builtin	Thincast	Win+spacebar	raw option+spacebar
+builtin	Thincast	Win+c	raw option+c
+builtin	Thincast	Win+v	raw option+v
+builtin	Thincast	Alt+left_arrow	raw command+left_arrow
 builtin	Thincast	RightAlt+left_arrow	home
 builtin	Thincast	RightAlt+Shift+left_arrow	shift+home
 builtin	Thincast	Ctrl+RightAlt+left_arrow	control+home

@@ -111,21 +111,25 @@ python3 "${REPO_DIR}/scripts/merge_profile.py" ${CLEAN_FLAG} "${KARABINER_JSON}"
 say "Setting top row to standard F1–F12 (fnState)…"
 defaults write -g com.apple.keyboard.fnState -bool true
 
-# 6. Free Ctrl+←/→ from the macOS "Move left/right a space" shortcuts so those
-#    keystrokes reach the focused app/terminal (word-jump via your shell bindings)
-#    instead of switching Spaces. System-wide — not terminal-specific.
+# 6. Free PC keys from macOS system shortcuts so they reach the app or the remote session:
+#    Ctrl+Left/Right (Move a Space), Ctrl+Up (Mission Control), Ctrl+Down (Application
+#    windows) and F11 (Show Desktop). Mission Control stays on Right-Option+F3.
 #    NOTE: macOS only re-reads these shortcuts at login, so this needs a logout/restart.
-say "Freeing Ctrl+←/→ from Spaces switching (applies after logout/restart)…"
+say "Freeing Ctrl+arrows and F11 from macOS shortcuts (applies after logout/restart)…"
 python3 - <<'PY'
 import subprocess, plistlib
 dom = "com.apple.symbolichotkeys"
 out = subprocess.run(["defaults", "export", dom, "-"], capture_output=True).stdout
 data = plistlib.loads(out) if out.strip() else {}
 sk = data.setdefault("AppleSymbolicHotKeys", {})
-for k in ("79", "80", "81", "82"):  # Move left/right a space
+# 79-82 Move a Space, 32-35 Mission Control / Application windows (plain and Shift).
+for k in ("79", "80", "81", "82", "32", "33", "34", "35"):
     entry = sk.get(k) if isinstance(sk.get(k), dict) else {}
     entry["enabled"] = False
     sk[k] = entry
+# 36-37 Show Desktop: macOS keeps F11 reserved unless the key is cleared as well.
+for k in ("36", "37"):
+    sk[k] = {"enabled": False, "value": {"parameters": [65535, 65535, 0], "type": "standard"}}
 subprocess.run(["defaults", "import", dom, "-"], input=plistlib.dumps(data))
 PY
 /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u 2>/dev/null || true

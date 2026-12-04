@@ -177,6 +177,26 @@ local builtInNav(rules) =
   ];
 
 //-------------------------------------------------------------------//
+// BUILT-IN KEYBOARD IN REMOTE DESKTOPS AND VMs                      //
+// The key beside the spacebar is Cmd, in the PC Alt position, and   //
+// RDP clients send Cmd as Win. Swap left Cmd and Option there so    //
+// the thumb sends Alt and Option (the PC Win position) sends Win.   //
+// Rules match the physical key, so Win+L is re-pointed by hand:     //
+// Option+L locks the Mac, thumb+L reaches the remote as Alt+L.      //
+//-------------------------------------------------------------------//
+local inRemote = k.condition('if', bundle.hypervisors + bundle.remoteDesktops, file_paths.remoteDesktops);
+local builtInRemote = [
+  builtInOnly(k.rule('[macboard] Remote (built-in): Cmd -> Alt',
+                     k.input('left_command'), k.outputKey('left_option'), inRemote)),
+  builtInOnly(k.rule('[macboard] Remote (built-in): Option -> Win',
+                     k.input('left_option'), k.outputKey('left_command'), inRemote)),
+  builtInOnly(k.rule('[macboard] Remote (built-in): Option+L -> Lock the Mac',
+                     k.input('l', ['left_option']), k.outputKey('q', ['control', 'command']), inRemote)),
+  builtInOnly(k.rule('[macboard] Remote (built-in): Cmd+L -> Alt+L',
+                     k.input('l', ['left_command']), k.outputKey('l', ['option']), inRemote)),
+];
+
+//-------------------------------------------------------------------//
 // FINDER: make the Windows Delete key remove files like on Windows. //
 // Plain forward-delete still works in text everywhere else.         //
 //-------------------------------------------------------------------//
@@ -243,7 +263,7 @@ function(has_alttab=false, shottr_capture=null)
   ];
   {
     title: 'macboard (Windows/Linux muscle memory)',
-    rules: mediaLayer + remoteScreenshotRules + screenshotRules(shottr_capture) + auxKeys
-           + builtInNav(ws.rules) + finderDelete
+    rules: mediaLayer + builtInRemote + remoteScreenshotRules + screenshotRules(shottr_capture)
+           + auxKeys + builtInNav(ws.rules) + finderDelete
            + ws.rules + altTabRules,
   }
