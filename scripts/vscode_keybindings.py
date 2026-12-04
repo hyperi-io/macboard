@@ -89,6 +89,8 @@ BINDINGS = [
     b("ctrl+t", "workbench.action.showAllSymbols", NT),
     # --- markdown preview (your original request) ---
     b("ctrl+shift+v", "markdown.showPreview", f"editorLangId == markdown && {NT}"),
+    # Karabiner passes Ctrl+Shift+V through raw, so outside Markdown it pastes.
+    b("ctrl+shift+v", "editor.action.clipboardPasteAction", f"editorLangId != markdown && {NT}"),
     b("ctrl+k v", "markdown.showPreviewToSide", f"editorLangId == markdown && {NT}"),
     # --- integrated terminal: selection-aware, like Linux/Windows VS Code ---
     # No selection -> Ctrl+C is NOT captured here, so it falls through to the shell as

@@ -67,6 +67,12 @@ local if_vscode_family = k.condition('if', bundle.vscodeFamily);
            k.input('c', ['control', 'shift']),
            k.outputKey('c', ['command']),
            if_terminal_or_ide),
+    // Raw in the VS Code family: its keybindings.json opens Markdown preview in a Markdown editor
+    // and pastes elsewhere, a split Karabiner cannot make because it sees only the app.
+    k.rule('V (Ctrl+Shift) [VS Code family -> raw, keybindings.json decides]',
+           k.input('v', ['control', 'shift']),
+           k.outputKey('v', ['left_control', 'left_shift']),
+           if_vscode_family),
     k.rule('V (Ctrl+Shift) [Terminal Emulators + IDEs]',
            k.input('v', ['control', 'shift']),
            k.outputKey('v', ['command']),
