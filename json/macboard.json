@@ -292,7 +292,7 @@
          ]
       },
       {
-         "description": "[macboard] Cmd+Shift+3 -> F13 (PrtSc) [remote desktops]",
+         "description": "[macboard] Cmd+Shift+3 -> F13 (PrtSc) [remote desktops, built-in keyboard]",
          "manipulators": [
             {
                "conditions": [
@@ -307,6 +307,14 @@
                         "Chrome Remote Desktop\\.app"
                      ],
                      "type": "frontmost_application_if"
+                  },
+                  {
+                     "identifiers": [
+                        {
+                           "is_built_in_keyboard": true
+                        }
+                     ],
+                     "type": "device_if"
                   }
                ],
                "from": {
@@ -331,7 +339,7 @@
          ]
       },
       {
-         "description": "[macboard] Cmd+Shift+4 -> F13 (PrtSc) [remote desktops]",
+         "description": "[macboard] Cmd+Shift+4 -> F13 (PrtSc) [remote desktops, built-in keyboard]",
          "manipulators": [
             {
                "conditions": [
@@ -346,6 +354,14 @@
                         "Chrome Remote Desktop\\.app"
                      ],
                      "type": "frontmost_application_if"
+                  },
+                  {
+                     "identifiers": [
+                        {
+                           "is_built_in_keyboard": true
+                        }
+                     ],
+                     "type": "device_if"
                   }
                ],
                "from": {
@@ -370,7 +386,7 @@
          ]
       },
       {
-         "description": "[macboard] Cmd+Shift+5 -> F13 (PrtSc) [remote desktops]",
+         "description": "[macboard] Cmd+Shift+5 -> F13 (PrtSc) [remote desktops, built-in keyboard]",
          "manipulators": [
             {
                "conditions": [
@@ -385,6 +401,14 @@
                         "Chrome Remote Desktop\\.app"
                      ],
                      "type": "frontmost_application_if"
+                  },
+                  {
+                     "identifiers": [
+                        {
+                           "is_built_in_keyboard": true
+                        }
+                     ],
+                     "type": "device_if"
                   }
                ],
                "from": {

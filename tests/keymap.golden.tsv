@@ -461,9 +461,9 @@ qwerty	Thincast	f1	raw f1
 qwerty	Thincast	f5	raw f5
 qwerty	Thincast	f11	raw f11
 qwerty	Thincast	print_screen	raw print_screen
-qwerty	Thincast	Shift+Win+3	f13
-qwerty	Thincast	Shift+Win+4	f13
-qwerty	Thincast	Shift+Win+5	f13
+qwerty	Thincast	Shift+Win+3	raw command+shift+3
+qwerty	Thincast	Shift+Win+4	raw command+shift+4
+qwerty	Thincast	Shift+Win+5	raw command+shift+5
 qwerty	Thincast	left_command	left_command alone=spotlight
 qwerty	Thincast	Win+l	command+control+q
 qwerty	Thincast	Alt+Ctrl+l	command+control+q

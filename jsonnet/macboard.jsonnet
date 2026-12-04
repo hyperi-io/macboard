@@ -21,6 +21,14 @@ local ws = import 'windows_shortcuts.jsonnet';
 local bundle = import 'lib/bundle.libsonnet';
 local file_paths = import 'lib/file_paths.libsonnet';
 
+// Limit a rule to the Mac's own keyboard.
+local builtInOnly(rule) = rule {
+  manipulators: [
+    m { conditions: std.get(m, 'conditions', []) + [{ type: 'device_if', identifiers: [{ is_built_in_keyboard: true }] }] }
+    for m in rule.manipulators
+  ],
+};
+
 //-------------------------------------------------------------------//
 // RIGHT-OPTION MEDIA LAYER                                           //
 // Top row is real F1-F12 (installer sets fnState=true). Because the  //
@@ -78,13 +86,14 @@ local mediaLayer = [
 local unless_remoteDesktop_hypervisor =
   k.condition('unless', bundle.hypervisors + bundle.remoteDesktops, file_paths.remoteDesktops);
 
-// The built-in keyboard has no PrtSc, so the Mac screenshot keys send F13 into remote desktops,
-// the same key an external PrtSc arrives as.
+// The built-in keyboard has no PrtSc, so its Mac screenshot keys send F13 into remote desktops,
+// the same key an external PrtSc arrives as. On a PC keyboard the chord is Win+Shift+3/4/5,
+// which the remote session needs for itself.
 local remoteScreenshotRules = [
-  k.rule('[macboard] Cmd+Shift+' + digit + ' -> F13 (PrtSc) [remote desktops]',
-         k.input(digit, ['command', 'shift']),
-         k.outputKey('f13'),
-         k.condition('if', bundle.remoteDesktops, file_paths.remoteDesktops))
+  builtInOnly(k.rule('[macboard] Cmd+Shift+' + digit + ' -> F13 (PrtSc) [remote desktops, built-in keyboard]',
+                     k.input(digit, ['command', 'shift']),
+                     k.outputKey('f13'),
+                     k.condition('if', bundle.remoteDesktops, file_paths.remoteDesktops)))
   for digit in ['3', '4', '5']
 ];
 
@@ -140,7 +149,6 @@ local auxKeys = [
 // keyboard only: each Home/End rule is cloned so the per-app        //
 // meaning carries over, then raw keys cover terminals and RDP.      //
 //-------------------------------------------------------------------//
-local builtInOnly = { type: 'device_if', identifiers: [{ is_built_in_keyboard: true }] };
 local navArrow = { home: 'left_arrow', end: 'right_arrow' };
 local builtInNav(rules) =
   local onArrow(m) = m {
@@ -148,17 +156,18 @@ local builtInNav(rules) =
       key_code: navArrow[m.from.key_code],
       modifiers+: { mandatory: std.get(m.from.modifiers, 'mandatory', []) + ['right_option'] },
     },
-    conditions: std.get(m, 'conditions', []) + [builtInOnly],
   };
   [
-    r { description: '[macboard] Right-Option+arrow (built-in) -> ' + r.description, manipulators: [onArrow(m) for m in r.manipulators] }
+    builtInOnly(r {
+      description: '[macboard] Right-Option+arrow (built-in) -> ' + r.description,
+      manipulators: [onArrow(m) for m in r.manipulators],
+    })
     for r in rules
     if std.objectHas(navArrow, r.manipulators[0].from.key_code)
   ] + [
-    k.rule('[macboard] Right-Option+' + a.arrow + ' (built-in) -> ' + a.key,
-           k.input(a.arrow, ['right_option']),
-           k.outputKey(a.key),
-           builtInOnly)
+    builtInOnly(k.rule('[macboard] Right-Option+' + a.arrow + ' (built-in) -> ' + a.key,
+                       k.input(a.arrow, ['right_option']),
+                       k.outputKey(a.key)))
     for a in [
       { arrow: 'left_arrow', key: 'home' },
       { arrow: 'right_arrow', key: 'end' },
