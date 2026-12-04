@@ -24,6 +24,8 @@
     '^com\\.microsoft\\.VSCode',
     // VSCodium - Open Source VSCode
     '^com\\.vscodium$',
+    // Cursor (VS Code fork); must match vscodeFamily below
+    '^com\\.todesktop\\.230313mzl4w4u92$',
     // Sublime Text
     '^com\\.sublimetext\\.3$',
     // Kitty

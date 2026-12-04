@@ -139,13 +139,16 @@ local auxKeys = [
 // Plain forward-delete still works in text everywhere else.         //
 //-------------------------------------------------------------------//
 local finder = ['^com\\.apple\\.finder$'];
+// Exact modifiers: with optional 'any', plain Delete would catch Shift+Delete as Cmd+Shift+Delete
+// (Empty Trash) and Ctrl+Delete as Cmd+Ctrl+Delete.
+local exactInput(key, modifiers=[]) = k.input(key, modifiers) { modifiers+: { optional: ['caps_lock'] } };
 local finderDelete = [
   k.rule('[macboard] Finder: Delete -> Move to Trash (Cmd+Delete)',
-         k.input('delete_forward'),
+         exactInput('delete_forward'),
          k.outputKey('delete_or_backspace', ['command']),
          k.condition('if', finder)),
   k.rule('[macboard] Finder: Shift+Delete -> Delete Immediately (Cmd+Opt+Delete)',
-         k.input('delete_forward', ['shift']),
+         exactInput('delete_forward', ['shift']),
          k.outputKey('delete_or_backspace', ['command', 'option']),
          k.condition('if', finder)),
 ];
