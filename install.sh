@@ -41,9 +41,10 @@ if ! brew list --cask alt-tab >/dev/null 2>&1 && [ ! -d "/Applications/AltTab.ap
   say "Installing AltTab…"
   brew install --cask alt-tab
 fi
-# Launch AltTab in the background so it is running and claims Option+Tab; idempotent
-# (no-op if already running). Brief poll so the render step below detects it.
-if [ -d "/Applications/AltTab.app" ]; then
+# Launch AltTab in the background so it claims Option+Tab. Only when it is not running:
+# `open` on a running AltTab is a reopen, and AltTab answers it by showing its Settings
+# window, which then takes the user's typing. Brief poll so the render step detects it.
+if [[ -d "/Applications/AltTab.app" ]] && ! pgrep -x AltTab >/dev/null 2>&1; then
   open -ga AltTab 2>/dev/null || true
   for _ in 1 2 3 4 5 6; do pgrep -x AltTab >/dev/null 2>&1 && break; sleep 0.5; done
 fi
